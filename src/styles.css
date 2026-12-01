@@ -1433,3 +1433,54 @@ body.modal-open{overflow:hidden}
     object-position:center center !important;
   }
 }
+
+/* Checkout contact — emphasize the phone number required for shipping match */
+.checkout-contact-important{
+  border:2px solid #080808;
+  padding:16px;
+  margin-top:8px;
+  gap:10px;
+  background:#fff;
+}
+.checkout-contact-heading{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.checkout-contact-heading label{
+  margin:0;
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:.12em;
+}
+.checkout-important-tag{
+  display:inline-block;
+  background:#E4002B;
+  color:#fff;
+  padding:5px 8px;
+  font-size:9px;
+  line-height:1;
+  font-weight:900;
+  letter-spacing:.12em;
+}
+.checkout-contact-message{
+  margin:0;
+  font-size:13px;
+  line-height:1.45;
+  font-weight:700;
+  color:#080808;
+}
+.checkout-contact-important input{
+  border:1.5px solid #080808;
+  height:54px;
+  font-size:18px;
+  letter-spacing:.06em;
+}
+.checkout-contact-important input::placeholder{color:#aaa;letter-spacing:0}
+.checkout-contact-important>small{font-size:11px;line-height:1.5;color:#666}
+@media(max-width:700px){
+  .checkout-contact-important{padding:14px}
+  .checkout-contact-heading{align-items:flex-start;flex-direction:column;gap:8px}
+  .checkout-contact-message{font-size:13px}
+}
