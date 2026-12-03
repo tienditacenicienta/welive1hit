@@ -1485,3 +1485,27 @@ body.modal-open{overflow:hidden}
   .checkout-contact-heading{align-items:flex-start;flex-direction:column;gap:8px}
   .checkout-contact-message{font-size:13px}
 }
+
+
+/* MOBILE PRODUCT MODAL — preserve the image's intrinsic proportions so the whole garment stays visible */
+@media (max-width:700px){
+  .product-modal .detail-main-image{
+    display:grid !important;
+    place-items:center !important;
+    height:38svh !important;
+    min-height:230px !important;
+    max-height:360px !important;
+    padding:8px !important;
+    box-sizing:border-box !important;
+    overflow:hidden !important;
+  }
+  .product-modal .detail-main-image #detail-main-image{
+    display:block !important;
+    width:auto !important;
+    height:auto !important;
+    max-width:100% !important;
+    max-height:100% !important;
+    object-fit:contain !important;
+    object-position:center center !important;
+  }
+}
