@@ -7,6 +7,35 @@ const products=[
 ];
 let current=0,cart=[],timer,selectedSize=null,quantity=1,shippingMethod="",customerPhone="";
 const $=s=>document.querySelector(s);
+const CART_STORAGE_KEY="onehit-checkout-state-v1";
+
+function persistCheckoutState(){
+ try{
+  localStorage.setItem(CART_STORAGE_KEY,JSON.stringify({cart,shippingMethod,customerPhone}));
+ }catch(error){
+  console.warn("No se pudo guardar la bolsa en este navegador.",error);
+ }
+}
+function restoreCheckoutState(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(CART_STORAGE_KEY)||"null");
+  if(!saved||typeof saved!=="object")return;
+  if(Array.isArray(saved.cart)){
+   cart=saved.cart.filter(item=>
+    item&&typeof item.name==="string"&&Number.isFinite(Number(item.price))&&
+    typeof item.size==="string"&&Number.isFinite(Number(item.quantity))&&Number(item.quantity)>0
+   ).map(item=>({
+    name:item.name,price:Number(item.price),color:typeof item.color==="string"?item.color:"Blanco",
+    size:item.size,quantity:Math.min(20,Math.max(1,Math.floor(Number(item.quantity))))
+   }));
+  }
+  shippingMethod=["delivery","shalom"].includes(saved.shippingMethod)?saved.shippingMethod:"";
+  customerPhone=typeof saved.customerPhone==="string"?saved.customerPhone.replace(/\\D/g,"").slice(0,9):"";
+ }catch(error){
+  cart=[];shippingMethod="";customerPhone="";
+  console.warn("No se pudo recuperar la bolsa guardada.",error);
+ }
+}
 
 function show(i){
  const next=(i+products.length)%products.length;
@@ -61,6 +90,7 @@ $("#qty-minus").onclick=()=>{quantity=Math.max(1,quantity-1);updateSelection()};
 $("#qty-plus").onclick=()=>{quantity=Math.min(20,quantity+1);updateSelection()};
 
 function render(){
+ persistCheckoutState();
  const units=cart.reduce((sum,p)=>sum+p.quantity,0);
  const subtotal=cart.reduce((sum,p)=>sum+p.price*p.quantity,0);
  const shippingCost=shippingMethod==="delivery"?20:shippingMethod==="shalom"?12:0;
@@ -246,6 +276,11 @@ document.querySelectorAll(".shop-card").forEach(card=>{
   if(existing)existing.quantity+=qty;else cart.push(item);
   render();open();
  };
+});
+restoreCheckoutState();
+$("#customer-phone").value=customerPhone;
+document.querySelectorAll('input[name="shipping"]').forEach(input=>{
+ input.checked=input.value===shippingMethod;
 });
 updateSelection();show(0);render();
 
