@@ -1475,6 +1475,7 @@ body.modal-open{overflow:hidden}
   border:1.5px solid #080808;
   height:54px;
   font-size:18px;
+  font-weight:700;
   letter-spacing:.06em;
 }
 .checkout-contact-important input::placeholder{color:#aaa;letter-spacing:0}
