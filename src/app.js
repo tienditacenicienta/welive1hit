@@ -159,7 +159,7 @@ const catalog=[
  {name:"CLASSIC ONE HIT",price:40,colors:["Negro","Blanco"],imagesByColor:{Negro:["/public/models/one-hit/black-back.png","/public/models/one-hit/black-front.png","/public/models/one-hit/black-model.png"],Blanco:["/public/models/one-hit/white-back.png","/public/models/one-hit/white-front.png","/public/models/one-hit/white-model.png"]},listingImage:"/public/models/one-hit/black-back.png"},
  {name:"I LOVE HATERS",price:55,colors:["Blanco"],imagesByColor:{Blanco:["/public/models/i-love-haters/white-back.png","/public/models/i-love-haters/white-front.png","/public/models/i-love-haters/white-model.png"]},listingImage:"/public/models/i-love-haters/white-back.png"},
  {name:"EVERYDAY 1HIT",price:45,colors:["Blanco","Negro","Gris"]},
- {name:"OWN YOUR WAY",price:49,colors:["Negro","Blanco"]},
+ {name:"NIGHT FLOW",price:55,colors:["Blanco"],imagesByColor:{Blanco:["/public/models/night-flow/white-front.png","/public/models/night-flow/white-back.png","/public/models/night-flow/white-model.png"]},listingImage:"/public/models/night-flow/white-front.png"},
  {name:"ONE LIFE",price:49,colors:["Blanco","Negro","Gris"]},
  {name:"CREA TU 1HIT",price:99,colors:["Negro","Blanco"],imagesByColor:{Negro:["/public/models/crea-tu-1hit/black-front.png","/public/models/crea-tu-1hit/black-back.png"],Blanco:["/public/models/crea-tu-1hit/white-front.png","/public/models/crea-tu-1hit/white-back.png"]},listingImage:"/public/models/crea-tu-1hit/black-front.png",custom:true}
 ];
