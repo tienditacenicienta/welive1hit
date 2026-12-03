@@ -30,7 +30,7 @@ function restoreCheckoutState(){
    }));
   }
   shippingMethod=["delivery","shalom"].includes(saved.shippingMethod)?saved.shippingMethod:"";
-  customerPhone=typeof saved.customerPhone==="string"?saved.customerPhone.replace(/\\D/g,"").slice(0,9):"";
+  customerPhone=typeof saved.customerPhone==="string"?saved.customerPhone.replace(/\D/g,"").slice(0,9):"";
  }catch(error){
   cart=[];shippingMethod="";customerPhone="";
   console.warn("No se pudo recuperar la bolsa guardada.",error);
