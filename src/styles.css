@@ -1585,3 +1585,60 @@ body.modal-open{overflow:hidden}
 .shipping-free-copy small{color:#777;font-size:10px;line-height:1.4}
 .shipping-option:has(input:disabled){opacity:.38;cursor:not-allowed}
 .shipping-option input:disabled{cursor:not-allowed}
+
+
+/* ONE HIT — refined free-shipping notice */
+.shipping-free-option{
+ display:flex;
+ align-items:center;
+ gap:13px;
+ margin:14px 0 2px;
+ padding:15px 16px;
+ border:1px solid #e5e5e5;
+ background:#f7f7f7;
+}
+.shipping-free-option[hidden]{display:none}
+.shipping-free-option>input{
+ appearance:none;
+ -webkit-appearance:none;
+ display:block;
+ width:17px;
+ height:17px;
+ min-width:17px;
+ margin:0;
+ border:1.5px solid #111;
+ border-radius:2px;
+ background:#fff;
+ opacity:1;
+}
+.shipping-free-copy{
+ display:flex;
+ flex-direction:column;
+ gap:5px;
+ min-width:0;
+}
+.shipping-free-copy b{
+ display:block;
+ font-size:11px;
+ line-height:1.2;
+ font-weight:900;
+ letter-spacing:.14em;
+ color:#080808;
+}
+.shipping-free-copy small{
+ display:block;
+ color:#777;
+ font-size:10px;
+ line-height:1.5;
+ letter-spacing:.01em;
+}
+@media(max-width:700px){
+ .shipping-free-option{
+  gap:12px;
+  margin:12px 0 2px;
+  padding:14px;
+ }
+ .shipping-free-option>input{width:16px;height:16px;min-width:16px}
+ .shipping-free-copy b{font-size:11px}
+ .shipping-free-copy small{font-size:10px}
+}
