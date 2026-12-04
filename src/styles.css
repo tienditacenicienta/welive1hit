@@ -1949,3 +1949,15 @@ body.modal-open{overflow:hidden}
  #cart-items .cart-line-price{min-width:66px !important}
  #cart-items .cart-line-price>b{font-size:11px !important}
 }
+
+
+/* MOBILE HERO — normalize slide 04 model scale to match the other carousel models */
+@media (max-width:700px){
+  #home .model-slide:nth-child(4) img{
+    height:78% !important;
+    width:auto !important;
+    max-width:78vw !important;
+    object-fit:contain !important;
+    object-position:center bottom !important;
+  }
+}
