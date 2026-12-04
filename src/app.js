@@ -108,12 +108,15 @@ function render(){
  });
  $("#shipping-free-option").hidden=!freeShipping;
  $("#checkout").disabled=!cart.length||!shippingMethod||!/^9\d{8}$/.test(customerPhone);
- $("#cart-items").innerHTML=cart.length?cart.map((p,i)=>
-  `<div class="cart-line">
-    <span><b>${p.name}</b><br><small>${p.color||"Blanco"} · Talla ${p.size} · Cant. ${p.quantity}</small></span>
-    <b>S/ ${(p.price*p.quantity).toFixed(2)} <button data-remove="${i}" aria-label="Quitar producto">×</button></b>
-   </div>`
- ).join(""):"Tu bolsa está vacía.";
+ $("#cart-items").innerHTML=cart.length?cart.map((p,i)=>{
+  const product=catalog.find(item=>item.name===p.name);
+  const image=product?.imagesByColor?.[p.color]?.[0]||product?.listingImage||product?.images?.[0]||galleryImages[0];
+  return `<div class="cart-line">
+    <img class="cart-line-image" src="${image}" alt="${p.name}" loading="lazy">
+    <div class="cart-line-info"><b>${p.name}</b><small>${p.color||"Blanco"} · Talla ${p.size} · Cant. ${p.quantity}</small></div>
+    <div class="cart-line-price"><b>S/ ${(p.price*p.quantity).toFixed(2)}</b><button data-remove="${i}" aria-label="Quitar ${p.name} de la bolsa">×</button></div>
+   </div>`;
+ }).join(""):"Tu bolsa está vacía.";
  document.querySelectorAll("[data-remove]").forEach(b=>b.onclick=()=>{
   cart.splice(Number(b.dataset.remove),1);render();
  });
