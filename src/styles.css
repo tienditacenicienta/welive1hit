@@ -1738,3 +1738,38 @@ body.modal-open{overflow:hidden}
  }
  .shipping-panel{padding-bottom:22px}
 }
+
+
+/* ONE HIT — separate divider above the contact card; preserve its full border */
+.shipping-panel .checkout-contact-important{
+ position:relative;
+ border-top:2px solid #080808 !important;
+ margin-top:22px;
+ padding-top:16px;
+}
+.shipping-panel .checkout-contact-important::before{
+ content:"";
+ position:absolute;
+ left:0;
+ right:0;
+ top:-18px;
+ border-top:1px solid #d8d8d8;
+}
+@media(max-width:700px){
+ .shipping-panel .checkout-contact-important{
+  margin-top:22px;
+  padding-top:14px;
+ }
+ .shipping-panel .checkout-contact-important::before{
+  top:-18px;
+ }
+}
+
+/* Give TOTAL the same strong display character as the cart title, without enlarging it */
+.cart-totals .cart-grand-total,
+.cart-totals .cart-grand-total span{
+ font-family:var(--display) !important;
+ font-size:15px !important;
+ font-weight:900 !important;
+ letter-spacing:.015em;
+}
