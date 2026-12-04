@@ -29,7 +29,7 @@ function restoreCheckoutState(){
     size:item.size,quantity:Math.min(20,Math.max(1,Math.floor(Number(item.quantity))))
    }));
   }
-  shippingMethod=["delivery","shalom"].includes(saved.shippingMethod)?saved.shippingMethod:"";
+  shippingMethod=["delivery","shalom","free"].includes(saved.shippingMethod)?saved.shippingMethod:"";
   customerPhone=typeof saved.customerPhone==="string"?saved.customerPhone.replace(/\D/g,"").slice(0,9):"";
  }catch(error){
   cart=[];shippingMethod="";customerPhone="";
@@ -90,15 +90,23 @@ $("#qty-minus").onclick=()=>{quantity=Math.max(1,quantity-1);updateSelection()};
 $("#qty-plus").onclick=()=>{quantity=Math.min(20,quantity+1);updateSelection()};
 
 function render(){
- persistCheckoutState();
  const units=cart.reduce((sum,p)=>sum+p.quantity,0);
  const subtotal=cart.reduce((sum,p)=>sum+p.price*p.quantity,0);
+ const freeShipping=subtotal>=199;
+ if(freeShipping)shippingMethod="free";
+ else if(shippingMethod==="free")shippingMethod="";
  const shippingCost=shippingMethod==="delivery"?20:shippingMethod==="shalom"?12:0;
+ persistCheckoutState();
  $("#bag-count").textContent=units;
  $("#subtotal").textContent=`S/ ${subtotal.toFixed(2)}`;
- $("#shipping-total").textContent=shippingMethod?`S/ ${shippingCost.toFixed(2)}`:"—";
+ $("#shipping-total").textContent=shippingMethod==="free"?"GRATIS":shippingMethod?`S/ ${shippingCost.toFixed(2)}`:"—";
  $("#grand-total").textContent=`S/ ${(subtotal+shippingCost).toFixed(2)}`;
  $("#shipping-panel").hidden=!cart.length;
+ document.querySelectorAll('input[name="shipping"]').forEach(input=>{
+  input.disabled=freeShipping;
+  input.checked=!freeShipping&&input.value===shippingMethod;
+ });
+ $("#shipping-free-option").hidden=!freeShipping;
  $("#checkout").disabled=!cart.length||!shippingMethod||!/^9\d{8}$/.test(customerPhone);
  $("#cart-items").innerHTML=cart.length?cart.map((p,i)=>
   `<div class="cart-line">
