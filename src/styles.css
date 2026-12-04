@@ -1533,3 +1533,44 @@ body.modal-open{overflow:hidden}
 @media (prefers-reduced-motion:reduce){
  .shop-image img.shop-image-primary,.shop-image img.shop-image-hover{transition:none}
 }
+
+
+/* FIX CREA TU 1HIT — centrar y contener ambas vistas sin recortes */
+.shop-card.is-custom .shop-image{
+ position:relative!important;
+ display:flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ overflow:hidden!important;
+ isolation:isolate;
+}
+.shop-card.is-custom .shop-image img.shop-image-primary,
+.shop-card.is-custom .shop-image img.shop-image-hover{
+ position:absolute!important;
+ inset:0!important;
+ display:block!important;
+ width:100%!important;
+ height:100%!important;
+ max-width:100%!important;
+ max-height:100%!important;
+ margin:0!important;
+ padding:9%!important;
+ box-sizing:border-box!important;
+ object-fit:contain!important;
+ object-position:center center!important;
+ transform:none!important;
+ mix-blend-mode:normal!important;
+}
+.shop-card.is-custom .shop-image img.shop-image-primary{
+ z-index:1!important;
+ opacity:1;
+}
+.shop-card.is-custom .shop-image img.shop-image-hover{
+ z-index:2!important;
+ opacity:0;
+ pointer-events:none;
+}
+@media (hover:hover) and (pointer:fine){
+ .shop-card.is-custom:hover .shop-image img.shop-image-primary{opacity:0}
+ .shop-card.is-custom:hover .shop-image img.shop-image-hover{opacity:1}
+}
