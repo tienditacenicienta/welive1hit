@@ -1640,3 +1640,84 @@ body.modal-open{overflow:hidden}
  .shipping-free-copy b{font-size:11px}
  .shipping-free-copy small{font-size:10px}
 }
+
+
+/* ONE HIT — cart typography refinement */
+.shipping-heading{
+ font-size:12px;
+ font-weight:900;
+ letter-spacing:.13em;
+ margin-bottom:12px;
+}
+.shipping-option{
+ padding:12px 0;
+}
+.shipping-option span{
+ font-size:14px;
+ font-weight:800;
+}
+.shipping-option small{
+ font-size:14px;
+ font-weight:900;
+}
+.shipping-free-option{
+ margin:12px 0 2px;
+ padding:14px 16px;
+}
+.shipping-free-copy b{
+ font-size:13px;
+ font-weight:900;
+ letter-spacing:.13em;
+}
+.shipping-free-copy small{
+ font-size:12px;
+ line-height:1.4;
+}
+.checkout-contact-heading label{
+ color:#E4002B;
+ font-size:12px;
+ font-weight:900;
+ letter-spacing:.12em;
+}
+.checkout-contact-message{
+ font-size:15px;
+ line-height:1.4;
+}
+.checkout-contact-important input{
+ font-size:20px;
+}
+.checkout-contact-important>small{
+ font-size:12px;
+ line-height:1.45;
+}
+.cart-totals{
+ gap:11px;
+}
+.cart-totals b{
+ font-size:13px;
+ font-weight:900;
+ letter-spacing:.035em;
+}
+.cart-totals .cart-grand-total{
+ font-size:15px;
+ font-weight:900;
+}
+.drawer-foot>small{
+ font-size:11px;
+}
+@media(max-width:700px){
+ .shipping-heading{font-size:12px;margin-bottom:10px}
+ .shipping-option{padding:11px 0}
+ .shipping-option span{font-size:14px}
+ .shipping-option small{font-size:14px}
+ .shipping-free-option{padding:13px 14px;margin:11px 0 0}
+ .shipping-free-copy b{font-size:13px}
+ .shipping-free-copy small{font-size:12px}
+ .checkout-contact-heading label{font-size:12px}
+ .checkout-contact-message{font-size:15px}
+ .checkout-contact-important>small{font-size:12px}
+ .cart-totals{gap:10px;margin-bottom:16px}
+ .cart-totals b{font-size:13px}
+ .cart-totals .cart-grand-total{font-size:15px}
+ .drawer-foot>small{font-size:10px}
+}
