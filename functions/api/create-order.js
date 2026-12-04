@@ -1,8 +1,7 @@
 const CATALOG = {
-  "Polo gráfico 01 / Blanco": 49, "Polo básico / Negro": 45, "Polo gráfico 02 / Blanco": 49,
-  "Polo gráfico 02 / Arena": 49, "Hoodie ONE HIT / Negro": 89, "PROV. 17:22": 49,
-  "ONE MOMENT": 49, "NO FEAR": 49, "LIVE YOUR 1HIT": 49, "EVERYDAY 1HIT": 45,
-  "OWN YOUR WAY": 49, "ONE LIFE": 49, "1HIT CLASSIC": 45
+  "SAKURA JPN": 55, "BONUM": 45, "CLASSIC ONE HIT": 40,
+  "I LOVE HATERS": 55, "EVERYDAY 1HIT": 45, "NIGHT FLOW": 55,
+  "ONE LIFE": 49
 };
 const json = (data, status = 200) => new Response(JSON.stringify(data), {
   status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" }
@@ -15,8 +14,6 @@ export async function onRequestPost({ request, env }) {
   if (!Array.isArray(body.items) || body.items.length < 1 || body.items.length > 30) return json({ error: "La bolsa no contiene productos válidos." }, 400);
   const phone = String(body.phone || "").replace(/\D/g, "");
   if (!/^9\d{8}$/.test(phone)) return json({ error: "Ingresa un celular peruano válido de 9 dígitos." }, 400);
-  const shipping = { delivery: { label: "Delivery (Sólo Lima)", cost: 20 }, shalom: { label: "Shalom (Lima y Provincia)", cost: 12 } }[body.shipping_method];
-  if (!shipping) return json({ error: "Selecciona un método de envío válido." }, 400);
   const items = [];
   let total = 0;
   for (const item of body.items) {
@@ -31,6 +28,13 @@ export async function onRequestPost({ request, env }) {
       title: item.name, description: `Color ${item.color} · Talla ${item.size}` });
   }
   const productsTotal = total;
+  const freeShipping = productsTotal >= 199;
+  const shipping = freeShipping
+    ? { label: "ENVÍO GRATIS", cost: 0 }
+    : { delivery: { label: "Delivery (Sólo Lima)", cost: 20 }, shalom: { label: "Shalom (Lima y Provincia)", cost: 12 } }[body.shipping_method];
+  if (!shipping || (freeShipping && body.shipping_method !== "free") || (!freeShipping && body.shipping_method === "free")) {
+    return json({ error: freeShipping ? "Tu compra califica para envío gratis. Actualiza tu bolsa e inténtalo nuevamente." : "Selecciona un método de envío válido." }, 400);
+  }
   total += shipping.cost;
   if (!Number.isFinite(total) || total <= 0 || total > 10000) return json({ error: "El total del pedido no es válido." }, 400);
   const orderItems = [...items, { name: shipping.label, color: "—", size: "—", quantity: 1, unit_price: shipping.cost, is_shipping: true }, { _meta: { shipping_label: shipping.label, shipping_cost: shipping.cost, products_total: productsTotal, phone } }];
@@ -46,7 +50,7 @@ export async function onRequestPost({ request, env }) {
   const payload = {
     type: "online", processing_mode: "manual", capture_mode: "automatic_async",
     total_amount: total.toFixed(2), external_reference: reference, description: "Compra en ONE HIT",
-    items: [...items.map(({ title, description, quantity, unit_price }) => ({ title, description, quantity, unit_price: unit_price.toFixed(2) })), { title: `Envío — ${shipping.label}`, description: "Envío de 1 a 2 días", quantity: 1, unit_price: shipping.cost.toFixed(2) }],
+    items: [...items.map(({ title, description, quantity, unit_price }) => ({ title, description, quantity, unit_price: unit_price.toFixed(2) })), ...(shipping.cost > 0 ? [{ title: `Envío — ${shipping.label}`, description: "Envío de 1 a 2 días", quantity: 1, unit_price: shipping.cost.toFixed(2) }] : [])],
     config: { online: {
       success_url: `${origin}/?mp_return=success&reference=${encodeURIComponent(reference)}`,
       failure_url: `${origin}/?mp_return=failure&reference=${encodeURIComponent(reference)}`,
