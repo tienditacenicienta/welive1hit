@@ -172,7 +172,7 @@ const galleryImages=[
 ];
 const productImages=(p,color=null)=>p.imagesByColor?.[color||p.colors[0]]||p.images||galleryImages;
 $("#shop-grid").innerHTML=catalog.map((p,i)=>`<article class="shop-card ${p.custom?"is-custom":""}" data-product="${i}">
- <div class="shop-image ${p.custom?"is-custom":""}" role="button" tabindex="0" aria-label="Ver detalles de ${p.name}"><img src="${p.listingImage||(p.images||galleryImages)[0]}" alt="${p.name} — vista principal" loading="lazy"></div>
+ <div class="shop-image ${p.custom?"is-custom":""}" role="button" tabindex="0" aria-label="Ver detalles de ${p.name}"><img class="shop-image-primary" src="${p.listingImage||(p.images||galleryImages)[0]}" alt="${p.name} — vista principal" loading="lazy">${(()=>{const hover=p.custom?p.imagesByColor?.[p.colors[0]]?.[1]:p.imagesByColor?p.imagesByColor[p.colors[0]]?.[2]:p.images?.[2];return hover?`<img class="shop-image-hover" src="${hover}" alt="${p.name} — vista alternativa" loading="lazy" aria-hidden="true">`:""})()}</div>
  <div class="shop-info"><div class="shop-name-row"><h3 class="shop-open-detail" role="button" tabindex="0">${p.name==="I LOVE HATERS"?'I <span class="love-strike">LOVE</span> HATERS':p.name}</h3><b>S/ ${p.price.toFixed(2)}</b></div>
  <div class="shop-color-row"><span class="shop-label">COLOR</span><div class="shop-swatches">${p.colors.map((c,n)=>`<button type="button" class="swatch ${n===0?"active":""}" data-color="${c}" aria-label="${c}" title="${c}" style="--swatch:${colorHex[c]}"></button>`).join("")}</div><span class="selected-color">${p.colors[0]}</span></div>
  <div class="shop-controls"><div class="size-picker"><span class="option-label">TALLA</span><div class="size-options card-sizes"><button type="button" data-size="S">S</button><button type="button" data-size="M">M</button><button type="button" data-size="L">L</button><button type="button" data-size="XL">XL</button></div></div><div class="quantity-picker"><span class="option-label">CANTIDAD</span><div class="quantity-control"><button type="button" class="qty-minus" aria-label="Disminuir">−</button><output class="card-quantity">1</output><button type="button" class="qty-plus" aria-label="Aumentar">+</button></div></div></div>
@@ -258,7 +258,7 @@ document.querySelectorAll(".shop-card").forEach(card=>{
   card.querySelector(".selected-color").textContent=chosenColor;
   const img=card.querySelector(".shop-image img");
     const product=catalog[index];
-    if(product.imagesByColor){img.src=product.imagesByColor[chosenColor][0];img.style.filter="none";}
+    if(product.imagesByColor){img.src=product.imagesByColor[chosenColor][0];img.style.filter="none";const hover=card.querySelector(".shop-image-hover");if(hover){hover.src=product.custom?product.imagesByColor[chosenColor][1]:product.imagesByColor[chosenColor][2]||product.imagesByColor[chosenColor][0];}}
     else img.style.filter=chosenColor==="Negro"?"brightness(.72) contrast(1.15)":chosenColor==="Gris"?"grayscale(.7)":"none";
  });
  card.querySelector(".card-add").onclick=(event)=>{
