@@ -1579,7 +1579,6 @@ body.modal-open{overflow:hidden}
 /* ONE HIT — automatic free shipping from S/ 199 in products */
 .shipping-free-option{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #e5e5e5}
 .shipping-free-option[hidden]{display:none}
-.shipping-free-option>input{width:18px;height:18px;margin:0;flex:0 0 auto;accent-color:#080808}
 .shipping-free-copy{display:flex;flex-direction:column;gap:4px}
 .shipping-free-copy b{font-size:12px;font-weight:900;letter-spacing:.1em}
 .shipping-free-copy small{color:#777;font-size:10px;line-height:1.4}
@@ -1591,7 +1590,7 @@ body.modal-open{overflow:hidden}
 .shipping-free-option{
  display:flex;
  align-items:center;
- gap:13px;
+ gap:0;
  margin:14px 0 2px;
  padding:15px 16px;
  border:1px solid #e5e5e5;
@@ -1634,11 +1633,10 @@ body.modal-open{overflow:hidden}
 }
 @media(max-width:700px){
  .shipping-free-option{
-  gap:12px;
+  gap:0;
   margin:12px 0 2px;
   padding:14px;
  }
- .shipping-free-option>input{width:16px;height:16px;min-width:16px}
  .shipping-free-copy b{font-size:11px}
  .shipping-free-copy small{font-size:10px}
 }
