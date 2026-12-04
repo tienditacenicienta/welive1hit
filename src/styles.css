@@ -1809,11 +1809,11 @@ body.modal-open{overflow:hidden}
 }
 
 
-/* ONE HIT — heavier product names in the shopping bag */
+/* ONE HIT — legible product names in the shopping bag */
 .cart-line > span > b{
- font-family:var(--display) !important;
- font-size:12px !important;
+ font-family:"DM Sans",Arial,sans-serif !important;
+ font-size:14px !important;
  font-weight:900 !important;
- letter-spacing:0 !important;
- line-height:1.25;
+ letter-spacing:.015em !important;
+ line-height:1.3 !important;
 }
