@@ -1796,3 +1796,14 @@ body.modal-open{overflow:hidden}
   margin-top:32px;
  }
 }
+
+
+/* ONE HIT — equal breathing room between free-shipping card and divider */
+.shipping-panel .checkout-contact-important{
+ margin-top:36px !important;
+}
+@media(max-width:700px){
+ .shipping-panel .checkout-contact-important{
+  margin-top:36px !important;
+ }
+}
