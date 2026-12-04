@@ -1509,3 +1509,27 @@ body.modal-open{overflow:hidden}
     object-position:center center !important;
   }
 }
+
+
+/* ONE HIT — cambio de foto al pasar el cursor en las tarjetas */
+.shop-image{position:relative}
+.shop-image img.shop-image-primary,
+.shop-image img.shop-image-hover{
+ position:absolute;
+ inset:0;
+ width:92%;
+ height:94%;
+ margin:auto;
+ object-fit:contain;
+ transition:opacity .28s ease;
+ transform:none!important;
+}
+.shop-image img.shop-image-primary{z-index:1;opacity:1}
+.shop-image img.shop-image-hover{z-index:2;opacity:0;pointer-events:none}
+@media (hover:hover) and (pointer:fine){
+ .shop-card:has(.shop-image-hover):hover .shop-image-primary{opacity:0}
+ .shop-card:has(.shop-image-hover):hover .shop-image-hover{opacity:1}
+}
+@media (prefers-reduced-motion:reduce){
+ .shop-image img.shop-image-primary,.shop-image img.shop-image-hover{transition:none}
+}
