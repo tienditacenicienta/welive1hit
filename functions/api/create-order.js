@@ -28,7 +28,7 @@ export async function onRequestPost({ request, env }) {
       title: item.name, description: `Color ${item.color} · Talla ${item.size}` });
   }
   const productsTotal = total;
-  const freeShipping = productsTotal >= 199;
+  const freeShipping = productsTotal > 199;
   const shipping = freeShipping
     ? { label: "ENVÍO GRATIS", cost: 0 }
     : { delivery: { label: "Delivery (Sólo Lima)", cost: 20 }, shalom: { label: "Shalom (Lima y Provincia)", cost: 12 } }[body.shipping_method];
