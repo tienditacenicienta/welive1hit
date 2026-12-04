@@ -1574,3 +1574,14 @@ body.modal-open{overflow:hidden}
  .shop-card.is-custom:hover .shop-image img.shop-image-primary{opacity:0}
  .shop-card.is-custom:hover .shop-image img.shop-image-hover{opacity:1}
 }
+
+
+/* ONE HIT — automatic free shipping from S/ 199 in products */
+.shipping-free-option{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #e5e5e5}
+.shipping-free-option[hidden]{display:none}
+.shipping-free-option>input{width:18px;height:18px;margin:0;flex:0 0 auto;accent-color:#080808}
+.shipping-free-copy{display:flex;flex-direction:column;gap:4px}
+.shipping-free-copy b{font-size:12px;font-weight:900;letter-spacing:.1em}
+.shipping-free-copy small{color:#777;font-size:10px;line-height:1.4}
+.shipping-option:has(input:disabled){opacity:.38;cursor:not-allowed}
+.shipping-option input:disabled{cursor:not-allowed}
