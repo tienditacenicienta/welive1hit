@@ -1882,3 +1882,70 @@ body.modal-open{overflow:hidden}
  .cart-line-price{gap:5px}
  .cart-line-price>b{font-size:11px}
 }
+
+
+/* FIX — keep cart thumbnails compact and the product details in one row */
+#cart-items .cart-line{
+ display:grid !important;
+ grid-template-columns:72px minmax(0,1fr) auto !important;
+ align-items:center !important;
+ justify-content:initial !important;
+ gap:12px !important;
+ width:100% !important;
+ min-width:0 !important;
+}
+#cart-items .cart-line img.cart-line-image{
+ display:block !important;
+ width:72px !important;
+ min-width:72px !important;
+ max-width:72px !important;
+ height:86px !important;
+ min-height:86px !important;
+ max-height:86px !important;
+ flex:none !important;
+ object-fit:contain !important;
+ object-position:center !important;
+ background:#f4f4f4 !important;
+}
+#cart-items .cart-line-info{
+ display:flex !important;
+ flex-direction:column !important;
+ align-items:flex-start !important;
+ justify-content:center !important;
+ min-width:0 !important;
+ gap:6px !important;
+}
+#cart-items .cart-line-info>b{
+ display:block !important;
+ width:100% !important;
+ font-size:13px !important;
+ line-height:1.25 !important;
+ font-weight:900 !important;
+ white-space:normal !important;
+ overflow-wrap:anywhere !important;
+}
+#cart-items .cart-line-info>small{
+ display:block !important;
+ font-size:11px !important;
+ line-height:1.35 !important;
+ white-space:normal !important;
+}
+#cart-items .cart-line-price{
+ display:flex !important;
+ flex-direction:column !important;
+ align-items:flex-end !important;
+ justify-content:center !important;
+ gap:7px !important;
+ min-width:76px !important;
+ white-space:nowrap !important;
+}
+#cart-items .cart-line-price>b{font-size:12px !important;font-weight:800 !important}
+#cart-items .cart-line-price button{width:26px !important;height:26px !important;margin:0 !important;padding:0 !important}
+@media(max-width:420px){
+ #cart-items .cart-line{grid-template-columns:60px minmax(0,1fr) auto !important;gap:9px !important}
+ #cart-items .cart-line img.cart-line-image{width:60px !important;min-width:60px !important;max-width:60px !important;height:76px !important;min-height:76px !important;max-height:76px !important}
+ #cart-items .cart-line-info>b{font-size:12px !important}
+ #cart-items .cart-line-info>small{font-size:10px !important}
+ #cart-items .cart-line-price{min-width:66px !important}
+ #cart-items .cart-line-price>b{font-size:11px !important}
+}
