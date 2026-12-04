@@ -1807,3 +1807,13 @@ body.modal-open{overflow:hidden}
   margin-top:36px !important;
  }
 }
+
+
+/* ONE HIT — heavier product names in the shopping bag */
+.cart-line > span > b{
+ font-family:var(--display) !important;
+ font-size:12px !important;
+ font-weight:900 !important;
+ letter-spacing:0 !important;
+ line-height:1.25;
+}
