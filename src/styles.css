@@ -1961,3 +1961,15 @@ body.modal-open{overflow:hidden}
     object-position:center bottom !important;
   }
 }
+
+
+/* MOBILE HERO — unify every carousel model to the same scale as the final slide */
+@media (max-width:700px){
+  #home .model-slide:nth-child(n) img{
+    height:100% !important;
+    width:auto !important;
+    max-width:86vw !important;
+    object-fit:contain !important;
+    object-position:center bottom !important;
+  }
+}
