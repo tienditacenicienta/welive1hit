@@ -1,10 +1,15 @@
 # HEART — imágenes del producto
 
-Sube aquí estas cuatro imágenes PNG:
+Sube aquí estas seis imágenes PNG:
 
-- `black-back.png` — vista posterior del polo negro (imagen principal)
-- `black-model.png` — persona usando el polo negro (rollover)
-- `white-back.png` — vista posterior del polo blanco (imagen principal)
-- `white-model.png` — persona usando el polo blanco (rollover)
+**Polo negro**
+- `black-back.png` — vista posterior (imagen principal)
+- `black-front.png` — vista frontal (galería de producto)
+- `black-model.png` — persona usando el polo (rollover)
 
-Mantén el encuadre y las proporciones consistentes entre las cuatro imágenes. Las rutas ya están previstas en el catálogo de ONE HIT.
+**Polo blanco**
+- `white-back.png` — vista posterior (imagen principal)
+- `white-front.png` — vista frontal (galería de producto)
+- `white-model.png` — persona usando el polo (rollover)
+
+La web mostrará la espalda como imagen principal, el modelo al pasar el cursor y las vistas back, front y modelo dentro de la galería del producto.
