@@ -1,6 +1,6 @@
 const products=[
  {name:"SAKURA JPN",price:55,color:"Blanco"},
- {name:"BONUM",price:45,color:"Negro"},
+ {name:"BONUM",price:45,color:"Negro",colors:["Negro","Blanco"],imagesByColor:{Negro:"/public/models/model-black.png",Blanco:"/public/models/bonum/white-model.png"}},
  {name:"I LOVE HATERS",price:55,color:"Blanco"},
  {name:"NIGHT FLOW",price:55,color:"Blanco"},
  {name:"HAKUNA",price:55,color:"Negro",colors:["Negro","Blanco"],imagesByColor:{Negro:"/public/models/model-hoodie.png",Blanco:"/public/models/model-hakuna-white.png"}}
@@ -53,7 +53,7 @@ function updateHeroColor(){
  const img=slide?.querySelector("img");
  if(img&&p.imagesByColor?.[p.color]){
   img.src=p.imagesByColor[p.color];
-  img.alt="Robot con polo HAKUNA color "+p.color.toLowerCase();
+  img.alt="Robot con polo "+p.name+" color "+p.color.toLowerCase();
  }
 }
 function show(i){
