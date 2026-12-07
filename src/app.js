@@ -229,6 +229,13 @@ function openDetail(index,color=null){
  modal.classList.add("open");modalBackdrop.classList.add("open");modal.setAttribute("aria-hidden","false");document.body.classList.add("modal-open");
 }
 function closeDetail(){modal.classList.remove("open");modalBackdrop.classList.remove("open");modal.setAttribute("aria-hidden","true");document.body.classList.remove("modal-open")}
+function navigateDetail(direction){
+ const next=(detailProduct+direction+catalog.length)%catalog.length;
+ openDetail(next);
+ modal.scrollTo({top:0,behavior:"smooth"});
+}
+$("#detail-prev").onclick=()=>navigateDetail(-1);
+$("#detail-next").onclick=()=>navigateDetail(1);
 $("#detail-close").onclick=closeDetail;modalBackdrop.onclick=closeDetail;
 $("#detail-minus").onclick=()=>{detailQty=Math.max(1,detailQty-1);updateDetailOptions()};
 $("#detail-plus").onclick=()=>{detailQty=Math.min(20,detailQty+1);updateDetailOptions()};
@@ -251,7 +258,7 @@ $("#detail-add").onclick=(event)=>{
  if(existing)existing.quantity+=detailQty;else cart.push(item);
  render();closeDetail();open();
 };
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeDetail();close()}});
+document.addEventListener("keydown",e=>{if(modal.classList.contains("open")&&(e.key==="ArrowLeft"||e.key==="ArrowRight")){e.preventDefault();navigateDetail(e.key==="ArrowRight"?1:-1);return}if(e.key==="Escape"){closeDetail();close()}});
 document.querySelectorAll(".shop-card").forEach(card=>{
  let chosenColor=catalog[Number(card.dataset.product)].colors[0],chosenSize=null,qty=1;
  const index=Number(card.dataset.product);
