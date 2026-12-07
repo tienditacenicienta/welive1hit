@@ -47,6 +47,8 @@ function updateHeroColor(){
   b.classList.toggle("active",b.dataset.color===p.color);
   b.setAttribute("aria-pressed",String(b.dataset.color===p.color));
  });
+ const colorLabel=picker.querySelector("small");
+ if(colorLabel)colorLabel.textContent=p.color;
  const slide=$("#model-track").children[current];
  const img=slide?.querySelector("img");
  if(img&&p.imagesByColor?.[p.color]){
