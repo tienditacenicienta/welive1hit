@@ -1,6 +1,6 @@
 const products=[
  {name:"SAKURA JPN",price:55,color:"Blanco"},
- {name:"BONUM",price:45,color:"Negro",colors:["Negro","Blanco"],imagesByColor:{Negro:"/public/models/model-black.png",Blanco:"/public/models/bonum/white-model.png"}},
+ {name:"BONUM",price:45,color:"Negro",colors:["Negro","Blanco"],imagesByColor:{Negro:"/public/models/model-black.png",Blanco:"/public/models/bonum/white-hero.png"}},
  {name:"I LOVE HATERS",price:55,color:"Blanco"},
  {name:"NIGHT FLOW",price:55,color:"Blanco"},
  {name:"HAKUNA",price:55,color:"Negro",colors:["Negro","Blanco"],imagesByColor:{Negro:"/public/models/model-hoodie.png",Blanco:"/public/models/model-hakuna-white.png"}}
