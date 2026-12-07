@@ -2,7 +2,7 @@ const products=[
  {name:"SAKURA JPN",price:55,color:"Blanco"},
  {name:"BONUM",price:45,color:"Negro"},
  {name:"I LOVE HATERS",price:55,color:"Blanco"},
- {name:"Polo gráfico 02 / Arena",price:49,color:"Arena"},
+ {name:"NIGHT FLOW",price:55,color:"Blanco"},
  {name:"Hoodie ONE HIT / Negro",price:89,color:"Negro"}
 ];
 let current=0,cart=[],timer,selectedSize=null,quantity=1,shippingMethod="",customerPhone="";
