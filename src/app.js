@@ -3,7 +3,7 @@ const products=[
  {name:"BONUM",price:45,color:"Negro"},
  {name:"I LOVE HATERS",price:55,color:"Blanco"},
  {name:"NIGHT FLOW",price:55,color:"Blanco"},
- {name:"Hoodie ONE HIT / Negro",price:89,color:"Negro"}
+ {name:"HAKUNA",price:55,color:"Negro",colors:["Negro","Blanco"],imagesByColor:{Negro:"/public/models/model-hoodie.png",Blanco:"/public/models/model-hakuna-white.png"}}
 ];
 let current=0,cart=[],timer,selectedSize=null,quantity=1,shippingMethod="",customerPhone="";
 const $=s=>document.querySelector(s);
@@ -37,17 +37,41 @@ function restoreCheckoutState(){
  }
 }
 
+function updateHeroColor(){
+ const p=products[current];
+ const picker=$("#hero-color-picker");
+ if(!picker)return;
+ picker.hidden=!p.colors;
+ if(!p.colors)return;
+ picker.querySelectorAll("button").forEach(b=>{
+  b.classList.toggle("active",b.dataset.color===p.color);
+  b.setAttribute("aria-pressed",String(b.dataset.color===p.color));
+ });
+ const slide=$("#model-track").children[current];
+ const img=slide?.querySelector("img");
+ if(img&&p.imagesByColor?.[p.color]){
+  img.src=p.imagesByColor[p.color];
+  img.alt="Robot con polo HAKUNA color "+p.color.toLowerCase();
+ }
+}
 function show(i){
  const next=(i+products.length)%products.length;
  if(next!==current){selectedSize=null;updateSelection()}
  current=next;
  $("#model-track").style.transform=`translateX(-${current*20}%)`;
  $("#slide-number").textContent=`${String(current+1).padStart(2,"0")} / 05`;
- $("#product-name").innerHTML=products[current].name==="I LOVE HATERS"?"I <span class=\"love-strike\">LOVE</span> HATERS":products[current].name.toUpperCase();
+ $("#product-name").innerHTML=products[current].name==="I LOVE HATERS"?"I <span class="love-strike">LOVE</span> HATERS":products[current].name.toUpperCase();
  $("#product-price").textContent=`S/ ${products[current].price.toFixed(2)}`;
+ updateHeroColor();
  document.querySelectorAll("#indicators button").forEach((b,n)=>b.classList.toggle("active",n===current));
  restart();
 }
+$("#hero-color-picker")?.querySelectorAll("button").forEach(button=>button.addEventListener("click",()=>{
+ const p=products[current];
+ if(!p.colors?.includes(button.dataset.color))return;
+ p.color=button.dataset.color;
+ updateHeroColor();
+}));
 function restart(){clearInterval(timer);timer=setInterval(()=>show(current+1),5500)}
 $("#prev").onclick=()=>show(current-1);
 $("#next").onclick=()=>show(current+1);
