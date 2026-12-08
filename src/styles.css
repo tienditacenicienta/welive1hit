@@ -1997,3 +1997,12 @@ body.modal-open{overflow:hidden}
 .hero-color-picker button[data-color="Blanco"]{background:#fff}
 .hero-color-picker button.active:after{content:"";position:absolute;inset:-4px;border:1px solid #111;border-radius:50%}
 .hero-color-picker small{font-size:11px;color:#555}
+
+/* MOBILE HERO — move the headline into the unused space below the header.
+   Desktop composition and the model scale/position remain unchanged. */
+@media (max-width:700px){
+  #home.hero > .headline{
+    top:11.5% !important;
+    left:5% !important;
+  }
+}
