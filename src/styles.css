@@ -2006,3 +2006,9 @@ body.modal-open{overflow:hidden}
     left:5% !important;
   }
 }
+
+
+/* ONE HIT — secondary WhatsApp checkout action */
+.drawer-foot #whatsapp-checkout{margin-top:10px;background:#fff;color:#080808;border:1px solid #080808;}
+.drawer-foot #whatsapp-checkout:hover:not(:disabled){background:#f3f3f3;}
+.drawer-foot #whatsapp-checkout:disabled{opacity:.3;cursor:not-allowed;}
