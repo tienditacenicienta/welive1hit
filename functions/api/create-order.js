@@ -1,7 +1,11 @@
 const CATALOG = {
-  "SAKURA JPN": 55, "BONUM": 45, "CLASSIC ONE HIT": 40,
-  "I LOVE HATERS": 55, "EVERYDAY 1HIT": 45, "NIGHT FLOW": 55,
-  "ONE LIFE": 49
+  "SAKURA JPN": 59,
+  "BONUM": 59,
+  "CLASSIC ONE HIT": 45,
+  "I LOVE HATERS": 59,
+  "HEART": 59,
+  "NIGHT FLOW": 59,
+  "HAKUNA": 59
 };
 const json = (data, status = 200) => new Response(JSON.stringify(data), {
   status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" }
