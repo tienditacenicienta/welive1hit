@@ -1,9 +1,9 @@
 const products=[
- {name:"SAKURA JPN",price:55,color:"Blanco"},
- {name:"BONUM",price:45,color:"Negro",colors:["Negro","Blanco"],imagesByColor:{Negro:"/public/models/model-black.png",Blanco:"/public/models/white-hero.png"}},
- {name:"I LOVE HATERS",price:55,color:"Blanco"},
- {name:"NIGHT FLOW",price:55,color:"Blanco"},
- {name:"HAKUNA",price:55,color:"Negro",colors:["Negro","Blanco"],imagesByColor:{Negro:"/public/models/model-hoodie.png",Blanco:"/public/models/model-hakuna-white.png"}}
+ {name:"SAKURA JPN",price:59,color:"Blanco"},
+ {name:"BONUM",price:59,color:"Negro",colors:["Negro","Blanco"],imagesByColor:{Negro:"/public/models/model-black.png",Blanco:"/public/models/white-hero.png"}},
+ {name:"I LOVE HATERS",price:59,color:"Blanco"},
+ {name:"NIGHT FLOW",price:59,color:"Blanco"},
+ {name:"HAKUNA",price:59,color:"Negro",colors:["Negro","Blanco"],imagesByColor:{Negro:"/public/models/model-hoodie.png",Blanco:"/public/models/model-hakuna-white.png"}}
 ];
 let current=0,cart=[],timer,selectedSize=null,quantity=1,shippingMethod="",customerPhone="";
 const $=s=>document.querySelector(s);
@@ -28,6 +28,8 @@ function restoreCheckoutState(){
     name:item.name,price:Number(item.price),color:typeof item.color==="string"?item.color:"Blanco",
     size:item.size,quantity:Math.min(20,Math.max(1,Math.floor(Number(item.quantity))))
    }));
+   const currentPrices={"SAKURA JPN":59,"BONUM":59,"CLASSIC ONE HIT":45,"I LOVE HATERS":59,"HEART":59,"NIGHT FLOW":59,"HAKUNA":59,"CREA TU 1HIT":79};
+   cart.forEach(item=>{if(Object.prototype.hasOwnProperty.call(currentPrices,item.name))item.price=currentPrices[item.name];});
   }
   shippingMethod=["delivery","shalom","free"].includes(saved.shippingMethod)?saved.shippingMethod:"";
   customerPhone=typeof saved.customerPhone==="string"?saved.customerPhone.replace(/\D/g,"").slice(0,9):"";
@@ -191,14 +193,14 @@ $("#checkout").onclick=async()=>{
 };
 
 const catalog=[
- {name:"SAKURA JPN",price:55,colors:["Blanco"],images:["/public/models/sakura-jpn/sakura-jpn-front.png","/public/models/sakura-jpn/sakura-jpn-back.png","/public/models/sakura-jpn/sakura-jpn-onbody.png"],listingImage:"/public/models/sakura-jpn/sakura-jpn-back.png"},
- {name:"BONUM",price:45,colors:["Negro","Blanco"],imagesByColor:{Negro:["/public/models/bonum/black-back.png","/public/models/bonum/black-front.png","/public/models/bonum/black-model.png"],Blanco:["/public/models/bonum/white-back.png","/public/models/bonum/white-front.png","/public/models/bonum/white-model.png"]},listingImage:"/public/models/bonum/black-back.png"},
- {name:"CLASSIC ONE HIT",price:40,colors:["Negro","Blanco"],imagesByColor:{Negro:["/public/models/one-hit/black-back.png","/public/models/one-hit/black-front.png","/public/models/one-hit/black-model.png"],Blanco:["/public/models/one-hit/white-back.png","/public/models/one-hit/white-front.png","/public/models/one-hit/white-model.png"]},listingImage:"/public/models/one-hit/black-back.png"},
- {name:"I LOVE HATERS",price:55,colors:["Blanco"],imagesByColor:{Blanco:["/public/models/i-love-haters/white-back.png","/public/models/i-love-haters/white-front.png","/public/models/i-love-haters/white-model.png"]},listingImage:"/public/models/i-love-haters/white-back.png"},
- {name:"HEART",price:55,colors:["Negro","Blanco"],imagesByColor:{Negro:["/public/models/heart/black-back.png","/public/models/heart/black-front.png","/public/models/heart/black-model.png"],Blanco:["/public/models/heart/white-back.png","/public/models/heart/white-front.png","/public/models/heart/white-model.png"]},hoverImagesByColor:{Negro:"/public/models/heart/black-model.png",Blanco:"/public/models/heart/white-model.png"},listingImage:"/public/models/heart/black-back.png"},
- {name:"NIGHT FLOW",price:55,colors:["Blanco"],imagesByColor:{Blanco:["/public/models/night-flow/white-back.png","/public/models/night-flow/white-front.png","/public/models/night-flow/white-model.png"]},listingImage:"/public/models/night-flow/white-back.png"},
- {name:"HAKUNA",price:55,colors:["Blanco","Negro"],imagesByColor:{Blanco:["/public/models/hakuna/white-back.png","/public/models/hakuna/white-front.png","/public/models/hakuna/white-model.png"],Negro:["/public/models/hakuna/black-back.png","/public/models/hakuna/black-front.png","/public/models/hakuna/black-model.png"]},hoverImagesByColor:{Blanco:"/public/models/hakuna/white-model.png",Negro:"/public/models/hakuna/black-model.png"},listingImage:"/public/models/hakuna/white-back.png"},
- {name:"CREA TU 1HIT",price:99,colors:["Negro","Blanco"],imagesByColor:{Negro:["/public/models/crea-tu-1hit/black-front.png","/public/models/crea-tu-1hit/black-back.png"],Blanco:["/public/models/crea-tu-1hit/white-front.png","/public/models/crea-tu-1hit/white-back.png"]},listingImage:"/public/models/crea-tu-1hit/black-front.png",custom:true}
+ {name:"SAKURA JPN",price:59,colors:["Blanco"],images:["/public/models/sakura-jpn/sakura-jpn-front.png","/public/models/sakura-jpn/sakura-jpn-back.png","/public/models/sakura-jpn/sakura-jpn-onbody.png"],listingImage:"/public/models/sakura-jpn/sakura-jpn-back.png"},
+ {name:"BONUM",price:59,colors:["Negro","Blanco"],imagesByColor:{Negro:["/public/models/bonum/black-back.png","/public/models/bonum/black-front.png","/public/models/bonum/black-model.png"],Blanco:["/public/models/bonum/white-back.png","/public/models/bonum/white-front.png","/public/models/bonum/white-model.png"]},listingImage:"/public/models/bonum/black-back.png"},
+ {name:"CLASSIC ONE HIT",price:45,colors:["Negro","Blanco"],imagesByColor:{Negro:["/public/models/one-hit/black-back.png","/public/models/one-hit/black-front.png","/public/models/one-hit/black-model.png"],Blanco:["/public/models/one-hit/white-back.png","/public/models/one-hit/white-front.png","/public/models/one-hit/white-model.png"]},listingImage:"/public/models/one-hit/black-back.png"},
+ {name:"I LOVE HATERS",price:59,colors:["Blanco"],imagesByColor:{Blanco:["/public/models/i-love-haters/white-back.png","/public/models/i-love-haters/white-front.png","/public/models/i-love-haters/white-model.png"]},listingImage:"/public/models/i-love-haters/white-back.png"},
+ {name:"HEART",price:59,colors:["Negro","Blanco"],imagesByColor:{Negro:["/public/models/heart/black-back.png","/public/models/heart/black-front.png","/public/models/heart/black-model.png"],Blanco:["/public/models/heart/white-back.png","/public/models/heart/white-front.png","/public/models/heart/white-model.png"]},hoverImagesByColor:{Negro:"/public/models/heart/black-model.png",Blanco:"/public/models/heart/white-model.png"},listingImage:"/public/models/heart/black-back.png"},
+ {name:"NIGHT FLOW",price:59,colors:["Blanco"],imagesByColor:{Blanco:["/public/models/night-flow/white-back.png","/public/models/night-flow/white-front.png","/public/models/night-flow/white-model.png"]},listingImage:"/public/models/night-flow/white-back.png"},
+ {name:"HAKUNA",price:59,colors:["Blanco","Negro"],imagesByColor:{Blanco:["/public/models/hakuna/white-back.png","/public/models/hakuna/white-front.png","/public/models/hakuna/white-model.png"],Negro:["/public/models/hakuna/black-back.png","/public/models/hakuna/black-front.png","/public/models/hakuna/black-model.png"]},hoverImagesByColor:{Blanco:"/public/models/hakuna/white-model.png",Negro:"/public/models/hakuna/black-model.png"},listingImage:"/public/models/hakuna/white-back.png"},
+ {name:"CREA TU 1HIT",price:79,colors:["Negro","Blanco"],imagesByColor:{Negro:["/public/models/crea-tu-1hit/black-front.png","/public/models/crea-tu-1hit/black-back.png"],Blanco:["/public/models/crea-tu-1hit/white-front.png","/public/models/crea-tu-1hit/white-back.png"]},listingImage:"/public/models/crea-tu-1hit/black-front.png",custom:true}
 ];
 const colorHex={Blanco:"#fff",Negro:"#111",Gris:"#929292"};
 const galleryImages=[
