@@ -136,6 +136,7 @@ function render(){
  });
  $("#shipping-free-option").hidden=!freeShipping;
  $("#checkout").disabled=!cart.length||!shippingMethod||!/^9\d{8}$/.test(customerPhone);
+  $("#whatsapp-checkout").disabled=!cart.length||!shippingMethod;
  $("#cart-items").innerHTML=cart.length?cart.map((p,i)=>{
   const product=catalog.find(item=>item.name===p.name);
   const image=product?.imagesByColor?.[p.color]?.[0]||product?.listingImage||product?.images?.[0]||galleryImages[0];
@@ -170,6 +171,27 @@ $("#customer-phone").addEventListener("input",event=>{
 document.querySelectorAll('input[name="shipping"]').forEach(input=>input.addEventListener("change",()=>{
  shippingMethod=input.value;render();
 }));
+$("#whatsapp-checkout").onclick=()=>{
+ if(!cart.length||!shippingMethod)return;
+ const subtotal=cart.reduce((sum,p)=>sum+p.price*p.quantity,0);
+ const freeShipping=subtotal>199;
+ const shippingCost=freeShipping?0:shippingMethod==="delivery"?20:shippingMethod==="shalom"?12:0;
+ const shippingLabel=freeShipping?"ENVÍO GRATIS":shippingMethod==="delivery"?"Delivery (Sólo Lima)":"Shalom (Lima y Provincia)";
+ const lines=cart.map(p=>`• ${p.name} — ${p.color||"Blanco"} / Talla ${p.size} / Cant. ${p.quantity} — S/ ${(p.price*p.quantity).toFixed(2)}`);
+ const message=[
+  "¡Hola, ONE HIT! Quiero realizar este pedido por WhatsApp.",
+  "",
+  "MI PEDIDO:",
+  ...lines,
+  "",
+  `Subtotal productos: S/ ${subtotal.toFixed(2)}`,
+  `Envío (${shippingLabel}): ${shippingCost===0?"GRATIS":`S/ ${shippingCost.toFixed(2)}`}`,
+  `TOTAL A PAGAR: S/ ${(subtotal+shippingCost).toFixed(2)}`,
+  "",
+  "Quedo atento/a para coordinar el pago. ¡Gracias!"
+ ].join("\n");
+ window.location.href="https://wa.me/51960945765?text="+encodeURIComponent(message);
+};
 $("#checkout").onclick=async()=>{
  if(!cart.length||!shippingMethod||!/^9\d{8}$/.test(customerPhone))return;
  const button=$("#checkout");
