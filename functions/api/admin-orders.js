@@ -8,7 +8,7 @@ async function authorized(request,env){
  const expected=Array.from(bytes,b=>b.toString(16).padStart(2,"0")).join("");
  if(expected.length!==provided.length)return false;let diff=0;for(let i=0;i<expected.length;i++)diff|=expected.charCodeAt(i)^provided.charCodeAt(i);return diff===0;
 }
-function parse(order){
+async function ensureHiddenColumn(env){const info=await env.DB.prepare("PRAGMA table_info(orders)").all();if(!(info.results||[]).some(c=>c.name==="hidden"))await env.DB.prepare("ALTER TABLE orders ADD COLUMN hidden INTEGER NOT NULL DEFAULT 0").run();}\nfunction parse(order){
  let items=[];try{items=JSON.parse(order.items||"[]")}catch{}
  const meta=items.find(x=>x?._meta)?._meta||{},shipping=items.find(x=>x?.is_shipping);
  const imageByName={
@@ -19,7 +19,7 @@ function parse(order){
   "Hoodie ONE HIT / Negro":"/public/models/model-hoodie.webp"
  };
  const image=imageByName[items.find(x=>x&&!x._meta&&!x.is_shipping)?.name]||"/public/models/mockup-front.svg";
- return {image,reference:order.id,short_id:"1HIT-"+String(order.id).replace(/^1HIT-/,"").slice(0,8).toUpperCase(),status:order.status,total:Number(order.amount),phone:meta.phone||"—",shipping_method:meta.shipping_label||shipping?.name||"—",shipping_cost:Number(meta.shipping_cost??shipping?.unit_price??0),products_total:Number(meta.products_total??0),items:items.filter(x=>x&&!x._meta&&!x.is_shipping).map(x=>({name:x.name||x.title||"Producto",color:x.color||"—",size:x.size||"—",quantity:Number(x.quantity)||1,unit_price:Number(x.unit_price)||0})),created_at:order.created_at,updated_at:order.updated_at};
+ return {image,hidden:Number(order.hidden||0)===1,reference:order.id,short_id:"1HIT-"+String(order.id).replace(/^1HIT-/,"").slice(0,8).toUpperCase(),status:order.status,total:Number(order.amount),phone:meta.phone||"—",shipping_method:meta.shipping_label||shipping?.name||"—",shipping_cost:Number(meta.shipping_cost??shipping?.unit_price??0),products_total:Number(meta.products_total??0),items:items.filter(x=>x&&!x._meta&&!x.is_shipping).map(x=>({name:x.name||x.title||"Producto",color:x.color||"—",size:x.size||"—",quantity:Number(x.quantity)||1,unit_price:Number(x.unit_price)||0})),created_at:order.created_at,updated_at:order.updated_at};
 }
 export async function onRequestGet({request,env}){
  if(!await authorized(request,env))return json({error:"No autorizado."},401);
@@ -36,4 +36,4 @@ export async function onRequestPost({request,env}){
  const result=await env.DB.prepare("UPDATE orders SET status=?,updated_at=CURRENT_TIMESTAMP WHERE id=?").bind(status,reference).run();
  if(!result.meta?.changes)return json({error:"Pedido no encontrado."},404);
  return json({ok:true});
-}
+}\nexport async function onRequestDelete({request,env}){\n if(!await authorized(request,env))return json({error:"No autorizado."},401);\n if(!env.DB)return json({error:"Base de datos no conectada."},503);\n let body={};try{body=await request.json()}catch{return json({error:"Solicitud inválida."},400)}\n const reference=String(body.reference||"");\n if(!/^1HIT-[0-9a-f-]{36}$/i.test(reference))return json({error:"Referencia inválida."},400);\n const result=await env.DB.prepare("DELETE FROM orders WHERE id=?").bind(reference).run();\n if(!result.meta?.changes)return json({error:"Pedido no encontrado."},404);\n return json({ok:true});\n}\n
