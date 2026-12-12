@@ -1,5 +1,5 @@
 const CATALOG = {
-  "SAKURA JPN": 59,
+  "SAKURA JPN": 1,
   "BONUM": 59,
   "CLASSIC ONE HIT": 45,
   "I LOVE HATERS": 59,
