@@ -123,7 +123,7 @@ function render(){
  const freeShipping=subtotal>199;
  if(freeShipping)shippingMethod="free";
  else if(shippingMethod==="free")shippingMethod="";
- const shippingCost=shippingMethod==="delivery"?20:shippingMethod==="shalom"?12:0;
+ const shippingCost=shippingMethod==="delivery"?15:shippingMethod==="shalom"?10:0;
  persistCheckoutState();
  $("#bag-count").textContent=units;
  $("#subtotal").textContent=`S/ ${subtotal.toFixed(2)}`;
@@ -175,8 +175,8 @@ $("#whatsapp-checkout").onclick=()=>{
  if(!cart.length||!shippingMethod)return;
  const subtotal=cart.reduce((sum,p)=>sum+p.price*p.quantity,0);
  const freeShipping=subtotal>199;
- const shippingCost=freeShipping?0:shippingMethod==="delivery"?20:shippingMethod==="shalom"?12:0;
- const shippingLabel=freeShipping?"ENVÍO GRATIS":shippingMethod==="delivery"?"Delivery (Sólo Lima)":"Shalom (Lima y Provincia)";
+ const shippingCost=freeShipping?0:shippingMethod==="delivery"?15:shippingMethod==="shalom"?10:0;
+ const shippingLabel=freeShipping?"ENVÍO GRATIS":shippingMethod==="delivery"?"Domicilio (Solo Lima)":"Recojo en Shalom";
  const lines=cart.map(p=>`• ${p.name} — ${p.color||"Blanco"} / Talla ${p.size} / Cant. ${p.quantity} — S/ ${(p.price*p.quantity).toFixed(2)}`);
  const message=[
   "¡Hola, ONE HIT! Quiero realizar este pedido por WhatsApp.",
