@@ -2012,3 +2012,7 @@ body.modal-open{overflow:hidden}
 .drawer-foot #whatsapp-checkout{margin-top:10px;background:#fff;color:#080808;border:1px solid #080808;}
 .drawer-foot #whatsapp-checkout:hover:not(:disabled){background:#f3f3f3;}
 .drawer-foot #whatsapp-checkout:disabled{opacity:.3;cursor:not-allowed;}
+
+/* Keep the store header and shopping bag accessible after returning from Mercado Pago. */
+body.onehit-payment-return .header{position:relative!important;inset:auto!important;z-index:110!important;background:#fff!important;}
+body.onehit-payment-return #onehit-order-result{z-index:100!important;}
