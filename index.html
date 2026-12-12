@@ -11,6 +11,9 @@
 #holiday-popup .holiday-popup-panel{position:relative;display:flex;align-items:center;justify-content:center;max-width:min(92vw,620px);max-height:88svh}
 #holiday-popup .holiday-popup-image{display:block;width:auto;height:auto;max-width:100%;max-height:88svh;object-fit:contain;box-shadow:0 18px 70px rgba(0,0,0,.28)}
 #holiday-popup .holiday-popup-close{position:absolute;top:-15px;right:-15px;z-index:2;display:grid;place-items:center;width:42px;height:42px;padding:0;border:2px solid #080808;border-radius:50%;background:#fff;color:#080808;font:900 30px/1 Arial,sans-serif;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.2);transition:transform .18s ease,background .18s ease}
+#holiday-popup .holiday-popup-close{outline:4px solid #E4002B;outline-offset:3px}
+#holiday-popup .holiday-popup-close:focus{outline-color:#E4002B}
+#holiday-popup .holiday-popup-close:focus:not(:focus-visible){outline-color:#E4002B}
 #holiday-popup .holiday-popup-close:hover{background:#eee;transform:scale(1.06)}
 body.holiday-popup-open{overflow:hidden}
 @media(max-width:600px){
