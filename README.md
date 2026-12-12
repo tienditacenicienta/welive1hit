@@ -13,3 +13,4 @@ Mobile changes:
 - Product details, sizes, quantity and add-to-bag button arranged in a more readable vertical composition.
 
 Upload the project files from this ZIP to the existing GitHub repository. All files are included; `src/app.js` and `public/` are unchanged.
+Prueba de integración Mercado Pago - ONE HIT
