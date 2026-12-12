@@ -8,7 +8,7 @@ const json = (data, status = 200) => new Response(JSON.stringify(data), {
 });
 
 function normalizePhone(value) {
-  return String(value || "").replace(/\\D/g, "");
+  return String(value || "").replace(/[^0-9]/g, "");
 }
 
 function summarize(order) {
@@ -46,7 +46,7 @@ export async function onRequestPost({ request, env }) {
   try { body = await request.json(); } catch { return json({ error: "Ingresa un número de celular válido." }, 400); }
 
   const phone = normalizePhone(body.phone);
-  if (!/^9\\d{8}$/.test(phone)) {
+  if (!/^9[0-9]{8}$/.test(phone)) {
     return json({ error: "Ingresa los 9 dígitos de tu celular." }, 400);
   }
 
