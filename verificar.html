@@ -106,7 +106,7 @@ const message=document.getElementById("message");
 const results=document.getElementById("results");
 const money=value=>"S/ "+Number(value||0).toFixed(2);
 const statusText={paid:"Pago confirmado",preparing:"En preparación",shipped:"Enviado",delivered:"Entregado"};
-phoneInput.addEventListener("input",()=>{phoneInput.value=phoneInput.value.replace(/\\D/g,"").slice(0,9)});
+phoneInput.addEventListener("input",()=>{phoneInput.value=phoneInput.value.replace(/[^0-9]/g,"").slice(0,9)});
 function showMessage(text){message.textContent=text;message.classList.add("visible")}
 function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]))}
 function renderOrders(orders){
@@ -120,9 +120,9 @@ function renderOrders(orders){
 }
 form.addEventListener("submit",async event=>{
  event.preventDefault();
- const phone=phoneInput.value.replace(/\\D/g,"");
+ const phone=phoneInput.value.replace(/[^0-9]/g,"");
  results.hidden=true;results.innerHTML="";message.classList.remove("visible");
- if(!/^9\\d{8}$/.test(phone)){showMessage("Ingresa un número de celular peruano válido de 9 dígitos.");return}
+ if(!/^9[0-9]{8}$/.test(phone)){showMessage("Ingresa un número de celular peruano válido de 9 dígitos.");return}
  submit.disabled=true;submit.textContent="CONSULTANDO…";
  try{
   const response=await fetch("/api/lookup-orders",{method:"POST",headers:{"Content-Type":"application/json"},cache:"no-store",body:JSON.stringify({phone})});
