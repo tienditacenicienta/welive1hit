@@ -35,7 +35,7 @@ export async function onRequestPost({ request, env }) {
   const freeShipping = productsTotal > 199;
   const shipping = freeShipping
     ? { label: "ENVÍO GRATIS", cost: 0 }
-    : { delivery: { label: "Delivery (Sólo Lima)", cost: 20 }, shalom: { label: "Shalom (Lima y Provincia)", cost: 12 } }[body.shipping_method];
+    : { delivery: { label: "Domicilio (Solo Lima)", cost: 15 }, shalom: { label: "Recojo en Shalom", cost: 10 } }[body.shipping_method];
   if (!shipping || (freeShipping && body.shipping_method !== "free") || (!freeShipping && body.shipping_method === "free")) {
     return json({ error: freeShipping ? "Tu compra califica para envío gratis. Actualiza tu bolsa e inténtalo nuevamente." : "Selecciona un método de envío válido." }, 400);
   }
