@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="noindex,nofollow">
+<title>ONE HIT — Consulta tu pedido</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--red:#E4002B;--black:#080808;--gray:#777;--line:#dedede}
+*{box-sizing:border-box}
+html{min-height:100%;background:#fff}
+body{margin:0;color:var(--black);font-family:"DM Sans",Arial,sans-serif;background:#fff;min-height:100vh}
+button,input{font:inherit}
+.site-header{height:88px;padding:0 clamp(22px,6vw,86px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #eee}
+.logo{display:block;width:142px;line-height:0}
+.logo img{width:100%;height:auto;display:block}
+.header-label{font-size:10px;font-weight:800;letter-spacing:.2em}
+.header-label span{color:var(--red)}
+main{width:min(100% - 40px,760px);margin:clamp(54px,9vw,104px) auto 100px}
+.eyebrow{font-size:10px;font-weight:800;letter-spacing:.2em;color:var(--red);margin:0 0 18px}
+h1{font-size:clamp(42px,8vw,76px);line-height:.94;letter-spacing:-.075em;margin:0;max-width:700px;font-weight:900}
+h1 span{display:block}
+.intro{font-size:15px;line-height:1.65;color:#626262;max-width:470px;margin:22px 0 38px}
+.lookup{border:1px solid var(--black);padding:clamp(20px,4vw,30px);background:#fff}
+.field-label{display:block;font-size:10px;font-weight:900;letter-spacing:.16em;margin-bottom:11px}
+.input-row{display:flex;gap:10px}
+input{min-width:0;flex:1;height:56px;border:1px solid #bdbdbd;padding:0 16px;font-size:17px;font-weight:700;letter-spacing:.04em;border-radius:0;outline:none}
+input:focus{border:2px solid var(--black)}
+input::placeholder{color:#aaa}
+.submit{height:56px;padding:0 25px;border:0;background:var(--black);color:white;font-size:10px;font-weight:900;letter-spacing:.12em;cursor:pointer;transition:background .2s}
+.submit:hover{background:var(--red)}
+.submit:disabled{opacity:.55;cursor:wait}
+.privacy{font-size:11px;line-height:1.5;color:#888;margin:12px 0 0}
+.message{display:none;margin:20px 0 0;padding:15px 17px;border-left:4px solid var(--red);background:#f6f6f6;font-size:13px;line-height:1.5}
+.message.visible{display:block}
+.results{margin-top:48px}
+.results-heading{display:flex;justify-content:space-between;align-items:end;gap:16px;border-bottom:2px solid var(--black);padding-bottom:14px;margin-bottom:18px}
+.results-heading h2{font-size:22px;letter-spacing:-.04em;margin:0;font-weight:900}
+.results-heading span{font-size:10px;letter-spacing:.13em;font-weight:800;color:#777}
+.order-card{border:1px solid var(--line);margin:0 0 16px;padding:22px}
+.order-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.order-code{font-size:13px;font-weight:900;letter-spacing:.06em}
+.status{font-size:9px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--red);border:1px solid var(--red);padding:7px 9px}
+.order-date{font-size:11px;color:#888;margin:12px 0 18px}
+.product-list{list-style:none;margin:0;padding:0}
+.product{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:13px 0;border-bottom:1px solid #eee}
+.product-name{font-size:13px;font-weight:800}
+.product-details{font-size:11px;color:#777;margin-top:5px}
+.product-price{font-size:12px;font-weight:800;white-space:nowrap}
+.order-summary{margin-top:17px;display:grid;gap:10px}
+.summary-line{display:flex;justify-content:space-between;gap:16px;font-size:12px;color:#666}
+.summary-line strong{color:var(--black);font-weight:800;text-align:right}
+.summary-total{border-top:1px solid var(--black);padding-top:14px;margin-top:3px;font-size:15px;font-weight:900;color:var(--black)}
+.summary-total strong{font-size:20px}
+.empty-state{padding:24px;border:1px solid var(--line);font-size:13px;line-height:1.6;color:#666}
+.site-footer{border-top:1px solid #eee;padding:25px clamp(22px,6vw,86px);display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font-size:9px;letter-spacing:.12em;font-weight:800;color:#777}
+.site-footer a{color:var(--black);text-decoration:none}
+.site-footer a:hover{color:var(--red)}
+@media(max-width:560px){
+ .site-header{height:72px;padding:0 22px}.logo{width:122px}
+ main{width:calc(100% - 36px);margin:54px auto 76px}
+ .intro{font-size:14px;margin:18px 0 28px}
+ .lookup{padding:18px}
+ .input-row{flex-direction:column}
+ input,.submit{width:100%;height:54px}
+ .submit{margin-top:2px}
+ .order-card{padding:17px}
+ .results-heading h2{font-size:19px}
+ .site-footer{padding:22px;flex-direction:column}
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+ <a class="logo" href="https://welive1hit.pages.dev/" aria-label="ONE HIT — tienda"><img src="/public/brand/onehit-header-logo.png" alt="ONE HIT"></a>
+ <div class="header-label">ORDER <span>LOOKUP</span></div>
+</header>
+<main>
+ <p class="eyebrow">ONE HIT / POST-VENTA</p>
+ <h1>Tu compra.<span>En un solo lugar.</span></h1>
+ <p class="intro">Ingresa el número de celular que registraste al comprar y consulta el estado y los detalles de tus pedidos.</p>
+ <form class="lookup" id="lookup-form">
+  <label class="field-label" for="phone">NÚMERO DE CELULAR</label>
+  <div class="input-row">
+   <input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="9" placeholder="999 999 999" required aria-describedby="privacy-note">
+   <button class="submit" id="submit" type="submit">CONSULTAR PEDIDO ↗</button>
+  </div>
+  <p class="privacy" id="privacy-note">Usa el mismo número de 9 dígitos que ingresaste al realizar tu compra.</p>
+ </form>
+ <div class="message" id="message" role="status" aria-live="polite"></div>
+ <section class="results" id="results" aria-live="polite" hidden></section>
+</main>
+<footer class="site-footer">
+ <span>ONE HIT® 2026 — WE LIVE 1HIT.</span>
+ <a href="https://welive1hit.pages.dev/">VOLVER A LA TIENDA ↗</a>
+</footer>
+<script>
+const form=document.getElementById("lookup-form");
+const phoneInput=document.getElementById("phone");
+const submit=document.getElementById("submit");
+const message=document.getElementById("message");
+const results=document.getElementById("results");
+const money=value=>"S/ "+Number(value||0).toFixed(2);
+const statusText={paid:"Pago confirmado",preparing:"En preparación",shipped:"Enviado",delivered:"Entregado"};
+phoneInput.addEventListener("input",()=>{phoneInput.value=phoneInput.value.replace(/\\D/g,"").slice(0,9)});
+function showMessage(text){message.textContent=text;message.classList.add("visible")}
+function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]))}
+function renderOrders(orders){
+ results.hidden=false;
+ if(!orders.length){results.innerHTML='<div class="empty-state">No encontramos compras pagadas asociadas a este número. Verifica que hayas ingresado el mismo celular utilizado en tu compra.</div>';return}
+ results.innerHTML='<div class="results-heading"><h2>Tus pedidos</h2><span>'+orders.length+' REGISTRO(S)</span></div>'+orders.map(order=>{
+  const date=order.date?new Date(order.date.replace(" ","T")+"Z").toLocaleDateString("es-PE",{day:"2-digit",month:"long",year:"numeric"}):"";
+  const products=order.products.map(product=>'<li class="product"><div><div class="product-name">'+escapeHtml(product.name)+'</div><div class="product-details">'+escapeHtml(product.color)+' · Talla '+escapeHtml(product.size)+' · Cant. '+Number(product.quantity)+'</div></div><div class="product-price">'+money(product.unit_price*product.quantity)+'</div></li>').join("");
+  return '<article class="order-card"><div class="order-top"><span class="order-code">'+escapeHtml(order.code)+'</span><span class="status">'+escapeHtml(statusText[order.status]||"Compra confirmada")+'</span></div><p class="order-date">'+escapeHtml(date)+'</p><ul class="product-list">'+products+'</ul><div class="order-summary"><div class="summary-line"><span>Envío · '+escapeHtml(order.shipping.method)+'</span><strong>'+money(order.shipping.cost)+'</strong></div><div class="summary-line summary-total"><span>TOTAL PAGADO</span><strong>'+money(order.total)+'</strong></div></div></article>';
+ }).join("");
+}
+form.addEventListener("submit",async event=>{
+ event.preventDefault();
+ const phone=phoneInput.value.replace(/\\D/g,"");
+ results.hidden=true;results.innerHTML="";message.classList.remove("visible");
+ if(!/^9\\d{8}$/.test(phone)){showMessage("Ingresa un número de celular peruano válido de 9 dígitos.");return}
+ submit.disabled=true;submit.textContent="CONSULTANDO…";
+ try{
+  const response=await fetch("/api/lookup-orders",{method:"POST",headers:{"Content-Type":"application/json"},cache:"no-store",body:JSON.stringify({phone})});
+  const data=await response.json();
+  if(!response.ok)throw new Error(data.error||"No pudimos consultar tus pedidos.");
+  renderOrders(data.orders||[]);
+  if(data.message)showMessage(data.message);
+ }catch(error){showMessage(error.message||"Ocurrió un error. Inténtalo nuevamente.");}
+ finally{submit.disabled=false;submit.textContent="CONSULTAR PEDIDO ↗"}
+});
+</script>
+</body>
+</html>
