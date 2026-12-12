@@ -413,6 +413,7 @@ updateSelection();show(0);render();
  const params=new URLSearchParams(window.location.search);
  const result=params.get("mp_return"),reference=params.get("reference");
  if(!result||!reference)return;
+ document.body.classList.add("onehit-payment-return");
  const banner=document.createElement("section");
  banner.id="onehit-order-result";
  banner.setAttribute("role","status");
