@@ -83,5 +83,21 @@ export async function onRequestPost({ request, env }) {
     return json({ error: providerMessage ? `Mercado Pago (${mpResponse.status}): ${providerMessage}` : `Mercado Pago no pudo crear el pago (HTTP ${mpResponse.status}). Revisa las credenciales y vuelve a intentarlo.` }, 502);
   }
   await env.DB.prepare("UPDATE orders SET updated_at=CURRENT_TIMESTAMP WHERE id=?").bind(reference).run();
+  let checkoutHost = null;
+  try { checkoutHost = new URL(result.checkout_url).host; } catch {}
+  // Safe diagnostics only: never log credentials, buyer data, or checkout URL tokens.
+  console.info("ONE HIT Mercado Pago order created", {
+    order_id: result.id,
+    order_id_prefix: String(result.id).slice(0, 6),
+    seller_user_id: result.user_id || null,
+    application_id: result.integration_data?.application_id || null,
+    country_code: result.country_code || null,
+    currency: result.currency || null,
+    processing_mode: result.processing_mode || null,
+    capture_mode: result.capture_mode || null,
+    status: result.status || null,
+    status_detail: result.status_detail || null,
+    checkout_host: checkoutHost
+  });
   return json({ checkout_url: result.checkout_url, order_id: result.id, external_reference: reference });
 }
