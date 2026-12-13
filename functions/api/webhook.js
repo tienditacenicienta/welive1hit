@@ -136,3 +136,7 @@ export async function onRequestPost({ request, env }) {
 
   return json({ received: true, order: reference, status });
 }
+
+export async function onRequestGet() {
+  return json({ service: "ONE HIT Mercado Pago Orders webhook", status: "ready" });
+}
