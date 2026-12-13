@@ -422,7 +422,7 @@ updateSelection();show(0);render();
  const copy=banner.querySelector(".onehit-order-result-copy");
  const detail=banner.querySelector(".onehit-order-result-detail");
  if(result==="failure"){title.textContent="No se completó el pago.";copy.textContent="Puedes volver a la tienda e intentarlo nuevamente.";return;}
- if(result==="pending"){title.textContent="Tu pago está pendiente.";copy.textContent="Mercado Pago todavía debe confirmar la operación. No vuelvas a pagar mientras siga pendiente.";return;}
+ if(result==="pending"){title.textContent="Tu pago está pendiente.";copy.textContent="Estamos esperando la confirmación de Mercado Pago. No vuelvas a pagar mientras verificamos la operación.";}
  const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
  let completed=false;
  async function verifyPayment(){
