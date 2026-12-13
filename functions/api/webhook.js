@@ -121,10 +121,13 @@ export async function onRequestPost({ request, env }) {
   const paid = order.status === "processed" && order.status_detail === "accredited";
   let status = paid ? "paid" : "pending";
 
-  if (["canceled", "cancelled", "expired"].includes(String(order.status).toLowerCase())) {
+  const orderStatus = String(order.status || "").toLowerCase();
+  const normalizedPaymentStatus = String(paymentStatus || "").toLowerCase();
+  if (["canceled", "cancelled", "expired"].includes(orderStatus)) {
     status = "cancelled";
+  } else if (orderStatus === "failed" || ["rejected", "failed"].includes(normalizedPaymentStatus)) {
+    status = "rejected";
   }
-  if (String(paymentStatus).toLowerCase() === "rejected") status = "rejected";
   if (saved.status === "paid" && !paid) status = "paid";
 
   await env.DB.prepare(
