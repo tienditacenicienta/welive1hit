@@ -52,11 +52,13 @@ export async function onRequestPost({ request, env }) {
   if (!/^1HIT-[0-9a-f-]{36}$/i.test(reference)) return json({ received: true, ignored: true });
 
   const status = String(order.status || "").toLowerCase();
-  if (status === "processed") {
+  const paid = status === "processed" && String(order.status_detail || "").toLowerCase() === "accredited";
+  const payment = order.transactions?.payments?.[0] || {};
+  if (paid) {
     await env.DB.prepare(
-      "UPDATE orders SET status='paid', updated_at=CURRENT_TIMESTAMP WHERE id=? AND status IN ('pending','error')"
-    ).bind(reference).run();
-  } else if (status === "canceled" || status === "cancelled" || status === "failed") {
+      "UPDATE orders SET status='paid', payment_id=?, updated_at=CURRENT_TIMESTAMP WHERE id=? AND status IN ('pending','error')"
+    ).bind(payment.id ? String(payment.id) : null, reference).run();
+  } else if (["canceled", "cancelled", "failed"].includes(status)) {
     await env.DB.prepare(
       "UPDATE orders SET status='cancelled', updated_at=CURRENT_TIMESTAMP WHERE id=? AND status IN ('pending','error')"
     ).bind(reference).run();
