@@ -406,7 +406,7 @@ updateSelection();show(0);render();
 })();
 
 
-/* ONE HIT: verify payment, show the shipping-registration step, then redirect to LATAM5S. */
+/* ONE HIT: confirm the payment from the server, then register shipping in LATAM5S. */
 (()=>{
  const LATAM5S_FORM_URL="https://www.latam5s.com/form?merchant=u_ke3k4u5of";
  const params=new URLSearchParams(window.location.search);
@@ -418,35 +418,47 @@ updateSelection();show(0);render();
  banner.setAttribute("role","status");
  banner.innerHTML='<div class="onehit-order-result-inner"><span class="onehit-order-result-kicker">ONE HIT / PEDIDO</span><strong class="onehit-order-result-title">Estamos verificando tu pago…</strong><p class="onehit-order-result-copy">Un momento, estamos consultando la confirmación de Mercado Pago.</p><div class="onehit-order-result-detail"></div></div>';
  document.body.prepend(banner);
- const title=banner.querySelector(".onehit-order-result-title"),copy=banner.querySelector(".onehit-order-result-copy"),detail=banner.querySelector(".onehit-order-result-detail");
+ const title=banner.querySelector(".onehit-order-result-title");
+ const copy=banner.querySelector(".onehit-order-result-copy");
+ const detail=banner.querySelector(".onehit-order-result-detail");
  if(result==="failure"){title.textContent="No se completó el pago.";copy.textContent="Puedes volver a la tienda e intentarlo nuevamente.";return;}
- if(result==="pending"){title.textContent="Tu pago está pendiente.";copy.textContent="Te mostraremos el estado cuando Mercado Pago lo confirme.";return;}
+ if(result==="pending"){title.textContent="Tu pago está pendiente.";copy.textContent="Mercado Pago todavía debe confirmar la operación. No vuelvas a pagar mientras siga pendiente.";return;}
  const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
- (async()=>{
+ let completed=false;
+ async function verifyPayment(){
+  if(completed)return;
+  title.textContent="Estamos verificando tu pago…";
+  copy.textContent="Consultamos el estado actualizado de tu pedido. No cierres esta página.";
+  detail.replaceChildren();
   let order=null;
-  for(let attempt=0;attempt<10;attempt++){
+  for(let attempt=0;attempt<40;attempt++){
    try{
     const response=await fetch("/api/order-status?reference="+encodeURIComponent(reference),{cache:"no-store"});
     const data=await response.json();
     if(response.ok&&data.status==="paid"){order=data;break;}
     if(response.ok&&["cancelled","rejected","error"].includes(data.status)){
      title.textContent="El pago no fue aprobado.";
-     copy.textContent="Tu pedido no figura como pagado. Puedes volver a intentarlo desde la tienda.";
+     copy.textContent="Tu pedido no figura como pagado. Puedes volver a la tienda e intentarlo nuevamente.";
      return;
     }
    }catch(error){}
    await wait(1500);
   }
   if(!order){
-   title.textContent="Estamos esperando la confirmación.";
-   copy.textContent="Mercado Pago aún no ha actualizado el pedido. No vuelvas a pagar; revisaremos el estado en unos instantes.";
+   title.textContent="Tu pago sigue en verificación.";
+   copy.textContent="Aún no recibimos la confirmación definitiva de Mercado Pago. No vuelvas a pagar. Puedes volver a comprobar el estado.";
+   const retry=document.createElement("button");
+   retry.type="button";retry.className="onehit-register-link";retry.textContent="VOLVER A COMPROBAR EL PAGO";
+   retry.addEventListener("click",verifyPayment,{once:true});
+   detail.append(retry);
    return;
   }
+  completed=true;
   const shortId="1HIT-"+reference.replace(/^1HIT-/,"").slice(0,8).toUpperCase();
   title.textContent="¡Pago confirmado!";
   copy.textContent="Tu pedido está registrado correctamente.";
-  const productRows=order.items.map(item=>'<div class="onehit-confirm-product"><span>'+item.name+'<small>'+item.color+' · Talla '+item.size+'</small></span><b>× '+item.quantity+'</b></div>').join("");
-  const shipping=order.shipping?order.shipping.method+" · S/ "+Number(order.shipping.cost).toFixed(2):"Por registrar";
+  const productRows=order.items.map(item=>'<div class="onehit-confirm-product"><span>'+String(item.name)+'<small>'+String(item.color)+' · Talla '+String(item.size)+'</small></span><b>× '+Number(item.quantity)+'</b></div>').join("");
+  const shipping=order.shipping?String(order.shipping.method)+" · S/ "+Number(order.shipping.cost).toFixed(2):"Por registrar";
   detail.innerHTML='<div class="onehit-confirm-id">Pedido #'+shortId+' · S/ '+Number(order.total).toFixed(2)+'</div><div class="onehit-confirm-card"><span class="onehit-step">PASO 1 COMPLETADO</span><h2>Tu compra está casi lista.</h2><p>Para preparar tu pedido necesitamos que registres tus datos de envío.</p><div class="onehit-confirm-products">'+productRows+'</div><div class="onehit-confirm-shipping">Método seleccionado: <b>'+shipping+'</b></div><div class="onehit-next-step"><strong>Solo falta registrar tu envío</strong><p>Completa el formulario para indicarnos tus datos personales, dirección y método de entrega.</p></div><a class="onehit-register-link" href="'+LATAM5S_FORM_URL+'" id="onehit-register-link">REGISTRAR MI ENVÍO</a><p class="onehit-countdown">Serás redirigido automáticamente en <b id="onehit-countdown">5</b> segundos.</p></div>';
   const link=banner.querySelector("#onehit-register-link"),count=banner.querySelector("#onehit-countdown");
   let seconds=5;
@@ -454,10 +466,10 @@ updateSelection();show(0);render();
    seconds--;if(count)count.textContent=String(seconds);
    if(seconds<=0){clearInterval(interval);window.location.assign(LATAM5S_FORM_URL);}
   },1000);
-  link.addEventListener("click",()=>clearInterval(interval));
- })();
+  link.addEventListener("click",()=>clearInterval(interval),{once:true});
+ }
+ verifyPayment();
 })();
-
 /* Ensure the muted lifestyle clips autoplay on mobile Safari when permitted. */
 (()=>{
  const startLifestyleVideos=()=>document.querySelectorAll('.film-tile video').forEach(video=>{
