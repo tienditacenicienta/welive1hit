@@ -75,6 +75,25 @@ export async function onRequestPost({ request, env }) {
     return json({ error: "No pudimos conectar con Mercado Pago. Inténtalo nuevamente." }, 502);
   }
   const result = await mpResponse.json().catch(() => ({}));
+  // Verify the exact seller identity attached to the active production token.
+  // Only non-secret account metadata is logged; never log the token itself.
+  let tokenIdentity = null;
+  try {
+    const identityResponse = await fetch("https://api.mercadopago.com/users/me", {
+      headers: { Authorization: `Bearer ${env.MP_ACCESS_TOKEN}`, Accept: "application/json" }
+    });
+    const identity = await identityResponse.json().catch(() => ({}));
+    tokenIdentity = {
+      http_status: identityResponse.status,
+      user_id: identity.id || null,
+      site_id: identity.site_id || null,
+      status: identity.status || null,
+      account_type: identity.user_type || null
+    };
+  } catch (error) {
+    tokenIdentity = { lookup_error: true };
+  }
+  console.info("ONE HIT Mercado Pago active token identity", tokenIdentity);
   if (!mpResponse.ok || !result.checkout_url || !result.id) {
     await env.DB.prepare("UPDATE orders SET status='error', updated_at=CURRENT_TIMESTAMP WHERE id=?").bind(reference).run();
     console.error("Mercado Pago order error", mpResponse.status, { message: result.message, error: result.error, cause: result.cause, details: result.details });
@@ -90,6 +109,7 @@ export async function onRequestPost({ request, env }) {
     order_id: result.id,
     order_id_prefix: String(result.id).slice(0, 6),
     seller_user_id: result.user_id || null,
+    order_live_mode: result.live_mode ?? null,
     application_id: result.integration_data?.application_id || null,
     country_code: result.country_code || null,
     currency: result.currency || null,
