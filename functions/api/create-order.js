@@ -32,8 +32,7 @@ export async function onRequestPost({ request, env }) {
       title: item.name, description: `Color ${item.color} · Talla ${item.size}` });
   }
   const productsTotal = total;
-  const testFreeShipping = items.length === 1 && items[0].name === "SAKURA JPN" && items[0].quantity === 1;
-  const freeShipping = testFreeShipping || productsTotal > 199;
+  const freeShipping = productsTotal > 199;
   const shipping = freeShipping
     ? { label: "ENVÍO GRATIS", cost: 0 }
     : { delivery: { label: "Domicilio (Solo Lima)", cost: 15 }, shalom: { label: "Recojo en Shalom", cost: 10 } }[body.shipping_method];
