@@ -43,19 +43,27 @@ h1{font-size:27px;margin:0 0 12px;letter-spacing:-.04em}
 </main>
 <script>
 (function(){
-  var remaining = 10;
+  var duration = 10000;
+  var startedAt = performance.now();
   var countdown = document.getElementById("countdown");
   var progress = document.getElementById("timer-progress");
   var circumference = 251.2;
-  var interval = window.setInterval(function(){
-    remaining -= 1;
-    countdown.textContent = String(remaining);
-    progress.style.strokeDashoffset = String(circumference * (1 - remaining / 10));
-    if (remaining <= 0) {
-      window.clearInterval(interval);
+
+  function animate(now){
+    var elapsed = Math.min(now - startedAt, duration);
+    var remaining = Math.ceil((duration - elapsed) / 1000);
+
+    countdown.textContent = String(Math.max(remaining, 0));
+    progress.style.strokeDashoffset = String(circumference * (elapsed / duration));
+
+    if (elapsed >= duration) {
       window.location.href = "https://www.latam5s.com/form?merchant=u_ke3k4u5of";
+      return;
     }
-  }, 1000);
+    window.requestAnimationFrame(animate);
+  }
+
+  window.requestAnimationFrame(animate);
 })();
 </script>
 </body>
