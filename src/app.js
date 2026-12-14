@@ -413,19 +413,19 @@ updateSelection();show(0);render();
 (()=>{
  const LATAM5S_FORM_URL="https://www.latam5s.com/form?merchant=u_ke3k4u5of";
  const params=new URLSearchParams(window.location.search);
- const result=params.get("mp_return"),reference=params.get("reference");
+ const result=params.get("culqi_return")||params.get("mp_return"),reference=params.get("reference");
  if(!result||!reference)return;
  document.body.classList.add("onehit-payment-return");
  const banner=document.createElement("section");
  banner.id="onehit-order-result";
  banner.setAttribute("role","status");
- banner.innerHTML='<div class="onehit-order-result-inner"><span class="onehit-order-result-kicker">ONE HIT / PEDIDO</span><strong class="onehit-order-result-title">Estamos verificando tu pago…</strong><p class="onehit-order-result-copy">Un momento, estamos consultando la confirmación de Mercado Pago.</p><div class="onehit-order-result-detail"></div></div>';
+ banner.innerHTML='<div class="onehit-order-result-inner"><span class="onehit-order-result-kicker">ONE HIT / PEDIDO</span><strong class="onehit-order-result-title">Estamos verificando tu pago…</strong><p class="onehit-order-result-copy">Un momento, estamos consultando la confirmación de Culqi.</p><div class="onehit-order-result-detail"></div></div>';
  document.body.prepend(banner);
  const title=banner.querySelector(".onehit-order-result-title");
  const copy=banner.querySelector(".onehit-order-result-copy");
  const detail=banner.querySelector(".onehit-order-result-detail");
  if(result==="failure"){title.textContent="No se completó el pago.";copy.textContent="Puedes volver a la tienda e intentarlo nuevamente.";return;}
- if(result==="pending"){title.textContent="Tu pago está pendiente.";copy.textContent="Estamos esperando la confirmación de Mercado Pago. No vuelvas a pagar mientras verificamos la operación.";}
+ if(result==="pending"){title.textContent="Tu pago está pendiente.";copy.textContent="Estamos esperando la confirmación de Culqi. No vuelvas a pagar mientras verificamos la operación.";}
  const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
  let completed=false;
  async function verifyPayment(){
@@ -449,7 +449,7 @@ updateSelection();show(0);render();
   }
   if(!order){
    title.textContent="Tu pago sigue en verificación.";
-   copy.textContent="Aún no recibimos la confirmación definitiva de Mercado Pago. No vuelvas a pagar. Puedes volver a comprobar el estado.";
+   copy.textContent="Aún no recibimos la confirmación definitiva de Culqi. No vuelvas a pagar. Puedes volver a comprobar el estado.";
    const retry=document.createElement("button");
    retry.type="button";retry.className="onehit-register-link";retry.textContent="VOLVER A COMPROBAR EL PAGO";
    retry.addEventListener("click",verifyPayment,{once:true});
