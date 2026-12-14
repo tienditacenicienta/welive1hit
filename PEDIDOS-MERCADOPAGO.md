@@ -44,4 +44,4 @@ Después de guardar la configuración, utilizar **Simular notificación** en el 
 
 ## Prueba temporal ONE HIT
 
-El producto `SAKURA JPN` está temporalmente configurado a S/1 con envío gratis para la prueba de pago. Restaurar el precio comercial y la regla temporal de envío una vez terminada la prueba. No marcar manualmente un pedido como pagado.
+El producto `SAKURA JPN` está temporalmente configurado a S/3 con envío gratis para la prueba de pago. Restaurar el precio comercial y la regla temporal de envío una vez terminada la prueba. No marcar manualmente un pedido como pagado.
