@@ -21,7 +21,7 @@ h1{font-size:27px;margin:0 0 12px;letter-spacing:-.04em}
 .item{display:flex;justify-content:space-between;font-size:14px;font-weight:700;padding:12px 0;border-top:1px solid var(--line)}
 .note{background:#f7f7f7;padding:16px;text-align:left;font-size:13px;line-height:1.55;color:#444;margin:18px 0}
 .btn{display:block;width:100%;background:var(--red);color:#fff;text-decoration:none;padding:17px 14px;font-weight:800;font-size:12px;letter-spacing:.1em;margin-top:18px}
-.btn:hover{background:#c9152c}.back{display:inline-block;color:#555;font-size:12px;margin-top:20px;text-decoration:underline}
+.btn:hover{background:#c9152c}.timer{margin:16px 0 0;color:#555;font-size:13px}.timer strong{color:#111;font-size:16px;font-variant-numeric:tabular-nums}
 .foot{text-align:center;color:#888;font-size:10px;letter-spacing:.08em;margin-top:24px}
 @media(max-width:480px){.wrap{margin:18px auto}.card{padding:27px 18px}h1{font-size:24px}}
 </style>
@@ -36,10 +36,24 @@ h1{font-size:27px;margin:0 0 12px;letter-spacing:-.04em}
     <h1>¡Gracias por tu compra!</h1>
     <p class="sub"><strong>Serás redirigido para completar tus datos de envío y finalizar tu compra.</strong></p>
         <div class="note">Registra el mismo número de celular que utilizaste en tu compra.</div>
+    <p class="timer" aria-live="polite">Redirección automática en <strong id="countdown">10</strong> segundos</p>
     <a class="btn" href="https://www.latam5s.com/form?merchant=u_ke3k4u5of">COMPLETAR DATOS DE ENVÍO ↗</a>
   </section>
   <div class="foot">WE LIVE · ONE HIT STREETWEAR</div>
 </main>
-<script>window.setTimeout(function(){ window.location.href = "https://www.latam5s.com/form?merchant=u_ke3k4u5of"; }, 8000);</script>
+<script>
+(function(){
+  var remaining = 10;
+  var countdown = document.getElementById("countdown");
+  var interval = window.setInterval(function(){
+    remaining -= 1;
+    countdown.textContent = String(remaining);
+    if (remaining <= 0) {
+      window.clearInterval(interval);
+      window.location.href = "https://www.latam5s.com/form?merchant=u_ke3k4u5of";
+    }
+  }, 1000);
+})();
+</script>
 </body>
 </html>
