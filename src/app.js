@@ -5,13 +5,13 @@ const products=[
  {name:"NIGHT FLOW",price:59,color:"Blanco"},
  {name:"HAKUNA",price:59,color:"Negro",colors:["Negro","Blanco"],imagesByColor:{Negro:"/public/models/model-hoodie.png",Blanco:"/public/models/model-hakuna-white.png"}}
 ];
-let current=0,cart=[],timer,selectedSize=null,quantity=1,shippingMethod="",customerPhone="";
+let current=0,cart=[],timer,selectedSize=null,quantity=1,shippingMethod="",customerPhone="",customerEmail="";
 const $=s=>document.querySelector(s);
 const CART_STORAGE_KEY="onehit-checkout-state-v1";
 
 function persistCheckoutState(){
  try{
-  localStorage.setItem(CART_STORAGE_KEY,JSON.stringify({cart,shippingMethod,customerPhone}));
+  localStorage.setItem(CART_STORAGE_KEY,JSON.stringify({cart,shippingMethod,customerPhone,customerEmail}));
  }catch(error){
   console.warn("No se pudo guardar la bolsa en este navegador.",error);
  }
@@ -33,8 +33,9 @@ function restoreCheckoutState(){
   }
   shippingMethod=["delivery","shalom","free"].includes(saved.shippingMethod)?saved.shippingMethod:"";
   customerPhone=typeof saved.customerPhone==="string"?saved.customerPhone.replace(/\D/g,"").slice(0,9):"";
+  customerEmail=typeof saved.customerEmail==="string"?saved.customerEmail.slice(0,120):"";
  }catch(error){
-  cart=[];shippingMethod="";customerPhone="";
+  cart=[];shippingMethod="";customerPhone="";customerEmail="";
   console.warn("No se pudo recuperar la bolsa guardada.",error);
  }
 }
@@ -136,7 +137,7 @@ function render(){
   input.checked=!freeShipping&&input.value===shippingMethod;
  });
  $("#shipping-free-option").hidden=!freeShipping;
- $("#checkout").disabled=!cart.length||!shippingMethod||!/^9\d{8}$/.test(customerPhone);
+ $("#checkout").disabled=!cart.length||!shippingMethod||!/^9\d{8}$/.test(customerPhone)||!/^\S+@\S+\.\S+$/.test(customerEmail);
   $("#whatsapp-checkout").disabled=!cart.length||!shippingMethod;
  $("#cart-items").innerHTML=cart.length?cart.map((p,i)=>{
   const product=catalog.find(item=>item.name===p.name);
@@ -164,6 +165,7 @@ $("#buy").onclick=()=>{
  selectedSize=null;quantity=1;updateSelection();
  open();
 };
+$("#customer-email").addEventListener("input",event=>{customerEmail=event.target.value.trim().slice(0,120);persistCheckoutState();render();});
 $("#customer-phone").addEventListener("input",event=>{
  customerPhone=event.target.value.replace(/\D/g,"").slice(0,9);
  event.target.value=customerPhone;
@@ -194,25 +196,26 @@ $("#whatsapp-checkout").onclick=()=>{
  window.location.href="https://wa.me/51960945765?text="+encodeURIComponent(message);
 };
 $("#checkout").onclick=async()=>{
- if(!cart.length||!shippingMethod||!/^9\d{8}$/.test(customerPhone))return;
- const button=$("#checkout");
- const originalText=button.textContent;
- button.disabled=true;
- button.textContent="CONECTANDO CON MERCADO PAGO…";
+ if(!cart.length||!shippingMethod||!/^9\d{8}$/.test(customerPhone)||!/^\S+@\S+\.\S+$/.test(customerEmail))return;
+ const button=$("#checkout"),label=button.textContent;button.disabled=true;button.textContent="CONECTANDO CON CULQI…";
  try{
-  const response=await fetch("/api/create-order",{
-   method:"POST",
-   headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({items:cart.map(({name,color,size,quantity})=>({name,color,size,quantity})),phone:customerPhone,shipping_method:shippingMethod})
-  });
-  const data=await response.json();
-  if(!response.ok||!data.checkout_url)throw new Error(data.error||"No pudimos iniciar el pago.");
-  window.location.assign(data.checkout_url);
- }catch(error){
-  alert(error.message||"Ocurrió un error al iniciar el pago. Inténtalo nuevamente.");
-  button.disabled=false;
-  button.textContent=originalText;
- }
+  const r=await fetch("/api/create-order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({items:cart.map(({name,color,size,quantity})=>({name,color,size,quantity})),phone:customerPhone,email:customerEmail,shipping_method:shippingMethod})});
+  const d=await r.json();if(!r.ok||!d.reference||!d.public_key)throw Error(d.error||"No se pudo iniciar Culqi.");
+  if(!window.CulqiCheckout)throw Error("No cargó Culqi Checkout. Recarga la página.");
+  const settings={title:"ONE HIT",currency:"PEN",amount:d.amount};
+  const options={lang:"es",installments:true,modal:true,paymentMethods:{tarjeta:true},paymentMethodsSort:["tarjeta"]};
+  const Culqi=new CulqiCheckout(d.public_key,{settings,client:{email:customerEmail},options,appearance:{theme:"default",menuType:"sidebar",buttonCardPayText:"Pagar"}});
+  Culqi.culqi=async()=>{
+   if(!Culqi.token){const msg=Culqi.error?.user_message||Culqi.error?.merchant_message||"No se pudo generar el token de pago.";alert(msg);button.disabled=false;button.textContent=label;return;}
+   const token=Culqi.token.id;Culqi.close();button.textContent="PROCESANDO PAGO…";
+   try{
+    const p=await fetch("/api/charge",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({reference:d.reference,token,email:customerEmail,phone:customerPhone})});
+    const result=await p.json();if(!p.ok||result.status!=="paid")throw Error(result.error||"Culqi no confirmó el pago.");
+    localStorage.removeItem(CART_STORAGE_KEY);window.location.assign("/?culqi_return=success&reference="+encodeURIComponent(d.reference));
+   }catch(e){alert(e.message);button.disabled=false;button.textContent=label;}
+  };
+  Culqi.open();button.disabled=false;button.textContent=label;
+ }catch(e){alert(e.message||"Error al iniciar el pago.");button.disabled=false;button.textContent=label;}
 };
 
 const catalog=[
