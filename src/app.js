@@ -1,17 +1,17 @@
 const products=[
- {name:"SAKURA JPN",price:6,color:"Blanco"},
+ {name:"SAKURA JPN",price:3,color:"Blanco"},
  {name:"BONUM",price:59,color:"Negro",colors:["Negro","Blanco"],imagesByColor:{Negro:"/public/models/model-black.png",Blanco:"/public/models/white-hero.png"}},
  {name:"I LOVE HATERS",price:59,color:"Blanco"},
  {name:"NIGHT FLOW",price:59,color:"Blanco"},
  {name:"HAKUNA",price:59,color:"Negro",colors:["Negro","Blanco"],imagesByColor:{Negro:"/public/models/model-hoodie.png",Blanco:"/public/models/model-hakuna-white.png"}}
 ];
-let current=0,cart=[],timer,selectedSize=null,quantity=1,shippingMethod="",customerPhone="",customerEmail="";
+let current=0,cart=[],timer,selectedSize=null,quantity=1,shippingMethod="",customerPhone="";
 const $=s=>document.querySelector(s);
 const CART_STORAGE_KEY="onehit-checkout-state-v1";
 
 function persistCheckoutState(){
  try{
-  localStorage.setItem(CART_STORAGE_KEY,JSON.stringify({cart,shippingMethod,customerPhone,customerEmail}));
+  localStorage.setItem(CART_STORAGE_KEY,JSON.stringify({cart,shippingMethod,customerPhone}));
  }catch(error){
   console.warn("No se pudo guardar la bolsa en este navegador.",error);
  }
@@ -28,12 +28,11 @@ function restoreCheckoutState(){
     name:item.name,price:Number(item.price),color:typeof item.color==="string"?item.color:"Blanco",
     size:item.size,quantity:Math.min(20,Math.max(1,Math.floor(Number(item.quantity))))
    }));
-   const currentPrices={"SAKURA JPN":6,"BONUM":59,"CLASSIC ONE HIT":45,"I LOVE HATERS":59,"HEART":59,"NIGHT FLOW":59,"HAKUNA":59,"CREA TU 1HIT":79};
+   const currentPrices={"SAKURA JPN":3,"BONUM":59,"CLASSIC ONE HIT":45,"I LOVE HATERS":59,"HEART":59,"NIGHT FLOW":59,"HAKUNA":59,"CREA TU 1HIT":79};
    cart.forEach(item=>{if(Object.prototype.hasOwnProperty.call(currentPrices,item.name))item.price=currentPrices[item.name];});
   }
   shippingMethod=["delivery","shalom","free"].includes(saved.shippingMethod)?saved.shippingMethod:"";
   customerPhone=typeof saved.customerPhone==="string"?saved.customerPhone.replace(/\D/g,"").slice(0,9):"";
-  customerEmail=typeof saved.customerEmail==="string"?saved.customerEmail.trim().slice(0,100):"";
  }catch(error){
   cart=[];shippingMethod="";customerPhone="";
   console.warn("No se pudo recuperar la bolsa guardada.",error);
@@ -137,7 +136,7 @@ function render(){
   input.checked=!freeShipping&&input.value===shippingMethod;
  });
  $("#shipping-free-option").hidden=!freeShipping;
- $("#checkout").disabled=!cart.length||!shippingMethod||!/^9\d{8}$/.test(customerPhone)||!/^\S+@\S+\.\S+$/.test(customerEmail);
+ $("#checkout").disabled=!cart.length||!shippingMethod||!/^9\d{8}$/.test(customerPhone);
   $("#whatsapp-checkout").disabled=!cart.length||!shippingMethod;
  $("#cart-items").innerHTML=cart.length?cart.map((p,i)=>{
   const product=catalog.find(item=>item.name===p.name);
@@ -165,10 +164,6 @@ $("#buy").onclick=()=>{
  selectedSize=null;quantity=1;updateSelection();
  open();
 };
-$("#customer-email").addEventListener("input",event=>{
- customerEmail=event.target.value.trim().slice(0,100);
- render();
-});
 $("#customer-phone").addEventListener("input",event=>{
  customerPhone=event.target.value.replace(/\D/g,"").slice(0,9);
  event.target.value=customerPhone;
@@ -199,13 +194,13 @@ $("#whatsapp-checkout").onclick=()=>{
  window.location.href="https://wa.me/51960945765?text="+encodeURIComponent(message);
 };
 $("#checkout").onclick=async()=>{
- if(!cart.length||!shippingMethod||!/^9\d{8}$/.test(customerPhone)||!/^\S+@\S+\.\S+$/.test(customerEmail))return;
+ if(!cart.length||!shippingMethod||!/^9\d{8}$/.test(customerPhone))return;
  const button=$("#checkout"),label=button.textContent;button.disabled=true;button.textContent="CONECTANDO CON CULQI…";
  try{
-  const r=await fetch("/api/create-order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({items:cart.map(({name,color,size,quantity})=>({name,color,size,quantity})),phone:customerPhone,email:customerEmail,shipping_method:shippingMethod})});
+  const r=await fetch("/api/create-order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({items:cart.map(({name,color,size,quantity})=>({name,color,size,quantity})),phone:customerPhone,shipping_method:shippingMethod})});
   const d=await r.json();if(!r.ok||!d.reference||!d.public_key)throw Error(d.error||"No se pudo iniciar Culqi.");
   if(!window.CulqiCheckout)throw Error("No cargó Culqi Checkout. Recarga la página.");
-  const settings={title:"1HIT",currency:"PEN",amount:d.amount,order:d.culqi_order_id};
+  const settings={title:"1HIT",currency:"PEN",amount:d.amount};
   const options={lang:"es",installments:true,modal:true,paymentMethods:{tarjeta:true,yape:true,billetera:true},paymentMethodsSort:["tarjeta","yape","billetera"]};
   const Culqi=new CulqiCheckout(d.public_key,{settings,options,appearance:{theme:"default",menuType:"sidebar",buttonCardPayText:"Pagar"}});
   Culqi.culqi=async()=>{
@@ -222,7 +217,7 @@ $("#checkout").onclick=async()=>{
 };
 
 const catalog=[
- {name:"SAKURA JPN",price:6,colors:["Blanco"],images:["/public/models/sakura-jpn/sakura-jpn-front.png","/public/models/sakura-jpn/sakura-jpn-back.png","/public/models/sakura-jpn/sakura-jpn-onbody.png"],listingImage:"/public/models/sakura-jpn/sakura-jpn-back.png"},
+ {name:"SAKURA JPN",price:3,colors:["Blanco"],images:["/public/models/sakura-jpn/sakura-jpn-front.png","/public/models/sakura-jpn/sakura-jpn-back.png","/public/models/sakura-jpn/sakura-jpn-onbody.png"],listingImage:"/public/models/sakura-jpn/sakura-jpn-back.png"},
  {name:"BONUM",price:59,colors:["Negro","Blanco"],imagesByColor:{Negro:["/public/models/bonum/black-back.png","/public/models/bonum/black-front.png","/public/models/bonum/black-model.png"],Blanco:["/public/models/bonum/white-back.png","/public/models/bonum/white-front.png","/public/models/bonum/white-model.png"]},listingImage:"/public/models/bonum/black-back.png"},
  {name:"CLASSIC ONE HIT",price:45,colors:["Negro","Blanco"],imagesByColor:{Negro:["/public/models/one-hit/black-back.png","/public/models/one-hit/black-front.png","/public/models/one-hit/black-model.png"],Blanco:["/public/models/one-hit/white-back.png","/public/models/one-hit/white-front.png","/public/models/one-hit/white-model.png"]},listingImage:"/public/models/one-hit/black-back.png"},
  {name:"I LOVE HATERS",price:59,colors:["Blanco"],imagesByColor:{Blanco:["/public/models/i-love-haters/white-back.png","/public/models/i-love-haters/white-front.png","/public/models/i-love-haters/white-model.png"]},listingImage:"/public/models/i-love-haters/white-back.png"},
@@ -354,7 +349,6 @@ document.querySelectorAll(".shop-card").forEach(card=>{
 });
 restoreCheckoutState();
 $("#customer-phone").value=customerPhone;
-$("#customer-email").value=customerEmail;
 document.querySelectorAll('input[name="shipping"]').forEach(input=>{
  input.checked=input.value===shippingMethod;
 });
