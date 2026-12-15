@@ -23,5 +23,5 @@ export async function onRequestPost({request,env}){
  const saved=[...items,{name:shipping.label,color:"—",size:"—",quantity:1,unit_price:shipping.cost,is_shipping:true},{_meta:{shipping_label:shipping.label,shipping_cost:shipping.cost,phone,culqi_order_id:culqiOrder.id}}];
  try{await env.DB.prepare("INSERT INTO orders (id,external_reference,status,amount,currency,items) VALUES (?,?,'pending',?,'PEN',?)").bind(ref,ref,total,JSON.stringify(saved)).run()}catch(e){console.error("Order save failed",String(e));return json({error:"No se pudo guardar el pedido."},503)}
 
- return json({reference:ref,amount:Math.round(total*100),public_key:env.CULQI_PUBLIC_KEY});
+ return json({reference:ref,amount:Math.round(total*100),public_key:env.CULQI_PUBLIC_KEY,culqi_order_id:culqiOrder.id});
 }
