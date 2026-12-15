@@ -200,7 +200,7 @@ $("#checkout").onclick=async()=>{
   const r=await fetch("/api/create-order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({items:cart.map(({name,color,size,quantity})=>({name,color,size,quantity})),phone:customerPhone,shipping_method:shippingMethod})});
   const d=await r.json();if(!r.ok||!d.reference||!d.public_key)throw Error(d.error||"No se pudo iniciar Culqi.");
   if(!window.CulqiCheckout)throw Error("No cargó Culqi Checkout. Recarga la página.");
-  const settings={title:"ONE HIT",currency:"PEN",amount:d.amount};
+  const settings={title:"1HIT",currency:"PEN",amount:d.amount};
   const options={lang:"es",installments:true,modal:true,paymentMethods:{tarjeta:true},paymentMethodsSort:["tarjeta"]};
   const Culqi=new CulqiCheckout(d.public_key,{settings,options,appearance:{theme:"default",menuType:"sidebar",buttonCardPayText:"Pagar"}});
   Culqi.culqi=async()=>{
