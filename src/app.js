@@ -457,12 +457,12 @@ updateSelection();show(0);render();
   completed=true;
   const shortId="1HIT-"+reference.replace(/^1HIT-/,"").slice(0,8).toUpperCase();
   title.textContent="¡Pago confirmado!";
-  copy.textContent="Tu pedido está registrado correctamente.";
+  copy.textContent="Serás redirigido para completar tus datos de envío y finalizar tu compra.";
   const productRows=order.items.map(item=>'<div class="onehit-confirm-product"><span>'+String(item.name)+'<small>'+String(item.color)+' · Talla '+String(item.size)+'</small></span><b>× '+Number(item.quantity)+'</b></div>').join("");
   const shipping=order.shipping?String(order.shipping.method)+" · S/ "+Number(order.shipping.cost).toFixed(2):"Por registrar";
-  detail.innerHTML='<div class="onehit-confirm-id">Pedido #'+shortId+' · S/ '+Number(order.total).toFixed(2)+'</div><div class="onehit-confirm-card"><span class="onehit-step">PASO 1 COMPLETADO</span><h2>Tu compra está casi lista.</h2><p>Para preparar tu pedido necesitamos que registres tus datos de envío.</p><div class="onehit-confirm-products">'+productRows+'</div><div class="onehit-confirm-shipping">Método seleccionado: <b>'+shipping+'</b></div><div class="onehit-next-step"><strong>Solo falta registrar tu envío</strong><p>Completa el formulario para indicarnos tus datos personales, dirección y método de entrega.</p></div><a class="onehit-register-link" href="'+LATAM5S_FORM_URL+'" id="onehit-register-link">REGISTRAR MI ENVÍO</a><p class="onehit-countdown">Serás redirigido automáticamente en <b id="onehit-countdown">5</b> segundos.</p></div>';
+  detail.innerHTML='<div class="onehit-confirm-id">Pedido #'+shortId+' · S/ '+Number(order.total).toFixed(2)+'</div><div class="onehit-confirm-card"><span class="onehit-step">PASO 1 COMPLETADO</span><h2>Tu compra está casi lista.</h2><p>Para preparar tu pedido necesitamos que registres tus datos de envío.</p><div class="onehit-confirm-products">'+productRows+'</div><div class="onehit-confirm-shipping">Método seleccionado: <b>'+shipping+'</b></div><div class="onehit-next-step"><strong>Solo falta registrar tu envío</strong><p>Completa el formulario para indicarnos tus datos personales, dirección y método de entrega.</p></div><a class="onehit-register-link" href="'+LATAM5S_FORM_URL+'" id="onehit-register-link">REGISTRAR MI ENVÍO</a><p class="onehit-countdown">Serás redirigido automáticamente en <b id="onehit-countdown">10</b> segundos.</p></div>';
   const link=banner.querySelector("#onehit-register-link"),count=banner.querySelector("#onehit-countdown");
-  let seconds=5;
+  let seconds=10;
   const interval=setInterval(()=>{
    seconds--;if(count)count.textContent=String(seconds);
    if(seconds<=0){clearInterval(interval);window.location.assign(LATAM5S_FORM_URL);}
