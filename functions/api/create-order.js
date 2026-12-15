@@ -16,7 +16,7 @@ export async function onRequestPost({request,env}){
  const mode=String(env.CULQI_SECRET_KEY).startsWith("sk_live_")?"live":"test";
  let culqiOrder;
  try{
-  const response=await fetch("https://api.culqi.com/v2/orders",{method:"POST",headers:{"Authorization":"Bearer "+env.CULQI_SECRET_KEY,"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({amount:Math.round(total*100),currency_code:"PEN",description:"Compra ONE HIT "+ref,order_number:ref,client_details:{phone_number:"+51"+phone},expiration_date:Math.floor(Date.now()/1000)+3600,metadata:{onehit_reference:ref}})});
+  const response=await fetch("https://api.culqi.com/v2/orders",{method:"POST",headers:{"Authorization":"Bearer "+env.CULQI_SECRET_KEY,"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({amount:Math.round(total*100),currency_code:"PEN",description:"Compra ONE HIT "+ref,order_number:ref,client_details:{phone_number:"+51"+phone},expiration_date:Math.floor(Date.now()/1000)+3600,confirm:false,metadata:{onehit_reference:ref}})});
   culqiOrder=await response.json().catch(()=>({}));
   if(!response.ok||!String(culqiOrder.id||"").startsWith("ord_"+mode+"_"))throw new Error(culqiOrder.user_message||culqiOrder.merchant_message||culqiOrder.message||"No se pudo crear la orden multipago de Culqi.");
  }catch(e){console.error("Culqi order creation failed",String(e));return json({error:"Culqi no pudo preparar los medios de pago alternativos. "+(e.message||"")},502)}
