@@ -200,11 +200,11 @@ $("#checkout").onclick=async()=>{
   const r=await fetch("/api/create-order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({items:cart.map(({name,color,size,quantity})=>({name,color,size,quantity})),phone:customerPhone,shipping_method:shippingMethod})});
   const d=await r.json();if(!r.ok||!d.reference||!d.public_key)throw Error(d.error||"No se pudo iniciar Culqi.");
   if(!window.CulqiCheckout)throw Error("No cargó Culqi Checkout. Recarga la página.");
-  const settings={title:"1HIT",currency:"PEN",amount:d.amount};
-  const options={lang:"es",installments:true,modal:true,paymentMethods:{tarjeta:true},paymentMethodsSort:["tarjeta"]};
+  const settings={title:"1HIT",currency:"PEN",amount:d.amount,order:d.culqi_order_id};
+  const options={lang:"es",installments:true,modal:true,paymentMethods:{tarjeta:true,yape:true,billetera:true},paymentMethodsSort:["tarjeta","yape","billetera"]};
   const Culqi=new CulqiCheckout(d.public_key,{settings,options,appearance:{theme:"default",menuType:"sidebar",buttonCardPayText:"Pagar"}});
   Culqi.culqi=async()=>{
-   if(!Culqi.token){const msg=Culqi.error?.user_message||Culqi.error?.merchant_message||"No se pudo generar el token de pago.";alert(msg);button.disabled=false;button.textContent=label;return;}
+   if(Culqi.order){const orderId=Culqi.order.id;Culqi.close();localStorage.removeItem(CART_STORAGE_KEY);window.location.assign("/?culqi_return=pending&reference="+encodeURIComponent(d.reference)+"&culqi_order="+encodeURIComponent(orderId));return;}if(!Culqi.token){const msg=Culqi.error?.user_message||Culqi.error?.merchant_message||"No se pudo generar el token de pago.";alert(msg);button.disabled=false;button.textContent=label;return;}
    const token=Culqi.token.id;Culqi.close();button.textContent="PROCESANDO PAGO…";
    try{
     const p=await fetch("/api/charge",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({reference:d.reference,token,email:Culqi.token.email,phone:customerPhone})});
