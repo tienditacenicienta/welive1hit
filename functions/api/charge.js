@@ -3,7 +3,8 @@ export async function onRequestPost({request,env}){
  if(!env.CULQI_SECRET_KEY||!env.DB)return json({error:"Culqi no configurado."},503);
  let b;try{b=await request.json()}catch{return json({error:"Solicitud inválida."},400)}
  const ref=String(b.reference||""),token=String(b.token||""),email=String(b.email||"").trim().toLowerCase(),phone=String(b.phone||"").replace(/\D/g,"");
- const keyMode=String(env.CULQI_SECRET_KEY).startsWith("sk_live_")?"live":String(env.CULQI_SECRET_KEY).startsWith("sk_test_")?"test":"";\n if(!/^1HIT-[0-9a-f-]{36}$/i.test(ref)||!keyMode||!token.startsWith("tkn_"+keyMode+"_")||!/^9\d{8}$/.test(phone)||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return json({error:"Datos de pago inválidos o el token no corresponde al entorno configurado."},400);
+ const keyMode=String(env.CULQI_SECRET_KEY).startsWith("sk_live_")?"live":String(env.CULQI_SECRET_KEY).startsWith("sk_test_")?"test":"";
+ if(!/^1HIT-[0-9a-f-]{36}$/i.test(ref)||!keyMode||!token.startsWith("tkn_"+keyMode+"_")||!/^9\d{8}$/.test(phone)||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return json({error:"Datos de pago inválidos o el token no corresponde al entorno configurado."},400);
  const order=await env.DB.prepare("SELECT id,status,amount,items FROM orders WHERE id=?").bind(ref).first();if(!order)return json({error:"Pedido no encontrado."},404);if(order.status==="paid")return json({status:"paid",reference:ref});if(order.status!=="pending")return json({error:"Pedido no pendiente. Inicia una nueva compra."},409);
  let items=[];try{items=JSON.parse(order.items)}catch{}const meta=items.find(x=>x?._meta)?._meta||{};
  if((meta.phone&&meta.phone!==phone))return json({error:"Datos de comprador distintos al pedido."},400);
