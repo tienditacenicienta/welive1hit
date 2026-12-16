@@ -1,5 +1,5 @@
 const products=[
- {name:"SAKURA JPN",price:3,color:"Blanco"},
+ {name:"SAKURA JPN",price:59,color:"Blanco"},
  {name:"BONUM",price:59,color:"Negro",colors:["Negro","Blanco"],imagesByColor:{Negro:"/public/models/model-black.png",Blanco:"/public/models/white-hero.png"}},
  {name:"I LOVE HATERS",price:59,color:"Blanco"},
  {name:"NIGHT FLOW",price:59,color:"Blanco"},
@@ -28,7 +28,7 @@ function restoreCheckoutState(){
     name:item.name,price:Number(item.price),color:typeof item.color==="string"?item.color:"Blanco",
     size:item.size,quantity:Math.min(20,Math.max(1,Math.floor(Number(item.quantity))))
    }));
-   const currentPrices={"SAKURA JPN":3,"BONUM":59,"CLASSIC ONE HIT":45,"I LOVE HATERS":59,"HEART":59,"NIGHT FLOW":59,"HAKUNA":59,"CREA TU 1HIT":79};
+   const currentPrices={"SAKURA JPN":59,"BONUM":59,"CLASSIC ONE HIT":45,"I LOVE HATERS":59,"HEART":59,"NIGHT FLOW":59,"HAKUNA":59,"CREA TU 1HIT":79};
    cart.forEach(item=>{if(Object.prototype.hasOwnProperty.call(currentPrices,item.name))item.price=currentPrices[item.name];});
   }
   shippingMethod=["delivery","shalom","free"].includes(saved.shippingMethod)?saved.shippingMethod:"";
@@ -120,8 +120,7 @@ $("#qty-plus").onclick=()=>{quantity=Math.min(20,quantity+1);updateSelection()};
 function render(){
  const units=cart.reduce((sum,p)=>sum+p.quantity,0);
  const subtotal=cart.reduce((sum,p)=>sum+p.price*p.quantity,0);
- const testFreeShipping=cart.length===1&&cart[0].name==="SAKURA JPN"&&cart[0].quantity===1;
- const freeShipping=testFreeShipping||subtotal>199;
+ const freeShipping=subtotal>199;
  if(freeShipping)shippingMethod="free";
  else if(shippingMethod==="free")shippingMethod="";
  const shippingCost=shippingMethod==="delivery"?15:shippingMethod==="shalom"?10:0;
@@ -201,10 +200,10 @@ $("#checkout").onclick=async()=>{
   const d=await r.json();if(!r.ok||!d.reference||!d.public_key)throw Error(d.error||"No se pudo iniciar Culqi.");
   if(!window.CulqiCheckout)throw Error("No cargó Culqi Checkout. Recarga la página.");
   const settings={title:"1HIT",currency:"PEN",amount:d.amount};
-  const options={lang:"es",installments:true,modal:true,paymentMethods:{tarjeta:true,yape:true,billetera:true},paymentMethodsSort:["tarjeta","yape","billetera"]};
+  const options={lang:"es",installments:true,modal:true,paymentMethods:{tarjeta:true,yape:true,billetera:false},paymentMethodsSort:["tarjeta","yape"]};
   const Culqi=new CulqiCheckout(d.public_key,{settings,options,appearance:{theme:"default",menuType:"sidebar",buttonCardPayText:"Pagar",rules:{".Culqi-Input":{"font-size":"16px"},".Culqi-Input input":{"font-size":"16px"}}}});
   Culqi.culqi=async()=>{
-   if(Culqi.order){const orderId=Culqi.order.id;Culqi.close();localStorage.removeItem(CART_STORAGE_KEY);window.location.assign("/?culqi_return=pending&reference="+encodeURIComponent(d.reference)+"&culqi_order="+encodeURIComponent(orderId));return;}if(!Culqi.token){const msg=Culqi.error?.user_message||Culqi.error?.merchant_message||"No se pudo generar el token de pago.";alert(msg);button.disabled=false;button.textContent=label;return;}
+   if(Culqi.order){Culqi.close();throw Error("Este método de billetera aún no está habilitado para cobrar. Selecciona Yape o tarjeta.");}if(!Culqi.token){const msg=Culqi.error?.user_message||Culqi.error?.merchant_message||"No se pudo generar el token de pago.";alert(msg);button.disabled=false;button.textContent=label;return;}
    const token=Culqi.token.id;Culqi.close();button.textContent="PROCESANDO PAGO…";
    try{
     const p=await fetch("/api/charge",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({reference:d.reference,token,email:Culqi.token.email,phone:customerPhone})});
