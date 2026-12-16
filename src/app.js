@@ -413,8 +413,8 @@ updateSelection();show(0);render();
 (()=>{
  const LATAM5S_FORM_URL="https://www.latam5s.com/form?merchant=u_ke3k4u5of";
  const params=new URLSearchParams(window.location.search);
- const result=params.get("culqi_return")||params.get("mp_return"),reference=params.get("reference");
- if(!result||!reference)return;
+ const result=params.get("culqi_return")||params.get("mp_return"),reference=params.get("reference"),preview=params.get("culqi_preview")==="success";
+ if((!result||!reference)&&!preview)return;
  document.body.classList.add("onehit-payment-return");
  const banner=document.createElement("section");
  banner.id="onehit-order-result";
@@ -474,9 +474,21 @@ updateSelection();show(0);render();
   },1000);
   link.addEventListener("click",()=>clearInterval(interval),{once:true});
  }
+ if(preview){
+  completed=true;
+  title.textContent="¡Pago confirmado!";
+  copy.textContent="";
+  copy.hidden=true;
+  title.insertAdjacentHTML("afterend",'<span class="onehit-confirm-check" aria-label="Pago aprobado"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 2.5 29.5 5l6-.2 3.1 5.1 5.2 3.1-.2 6 2.5 5.5-2.5 5.5.2 6-5.2 3.1-3.1 5.1-6-.2-5.5 2.5-5.5-2.5-6 .2-3.1-5.1-5.2-3.1.2-6L2 24.5 4.5 19l-.2-6 5.2-3.1 3.1-5.1 6 .2z"/><path d="m14.5 24.5 6.2 6.2 13-13"/></svg></span><div class="onehit-countdown-ring" aria-label="Vista previa del contador"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="onehit-ring-track" cx="50" cy="50" r="44"/><circle class="onehit-ring-progress" cx="50" cy="50" r="44"/></svg><span><b>10</b><small>seg</small></span></div>');
+  detail.innerHTML='<div class="onehit-confirm-card"><h2>Tu compra está casi lista.</h2><p class="onehit-confirm-instruction">SERÁS REDIRIGIDO PARA COMPLETAR TUS DATOS DE ENVÍO</p><a class="onehit-register-link" href="#" id="onehit-register-link">SÍ, REGISTRAR MI ENVÍO</a></div>';
+  banner.querySelector("#onehit-register-link").addEventListener("click",event=>event.preventDefault());
+  const ring=banner.querySelector(".onehit-ring-progress");
+  requestAnimationFrame(()=>{if(ring)ring.classList.add("is-running");});
+  return;
+ }
  verifyPayment();
 })();
-/* Ensure the muted lifestyle clips autoplay on mobile Safari when permitted. */
+ /* Ensure the muted lifestyle clips autoplay on mobile Safari when permitted. */
 (()=>{
  const startLifestyleVideos=()=>document.querySelectorAll('.film-tile video').forEach(video=>{
   video.muted=true;video.defaultMuted=true;video.volume=0;video.loop=true;video.autoplay=true;video.controls=false;video.playsInline=true;
