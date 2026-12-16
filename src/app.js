@@ -419,7 +419,7 @@ updateSelection();show(0);render();
  const banner=document.createElement("section");
  banner.id="onehit-order-result";
  banner.setAttribute("role","status");
- banner.innerHTML='<div class="onehit-order-result-inner"><span class="onehit-order-result-kicker">ONE HIT / PEDIDO</span><strong class="onehit-order-result-title">Estamos verificando tu pago…</strong><p class="onehit-order-result-copy">Un momento, estamos consultando la confirmación de Culqi.</p><div class="onehit-order-result-detail"></div></div>';
+ banner.innerHTML='<div class="onehit-order-result-inner"><div class="onehit-confirm-heading"><strong class="onehit-order-result-title">Estamos verificando tu pago…</strong></div><p class="onehit-order-result-copy">Un momento, estamos consultando la confirmación de Culqi.</p><div class="onehit-order-result-detail"></div></div>';
  document.body.prepend(banner);
  const title=banner.querySelector(".onehit-order-result-title");
  const copy=banner.querySelector(".onehit-order-result-copy");
@@ -459,12 +459,13 @@ updateSelection();show(0);render();
   completed=true;
   const shortId="1HIT-"+reference.replace(/^1HIT-/,"").slice(0,8).toUpperCase();
   title.textContent="¡Pago confirmado!";
-  copy.textContent="Serás redirigido para completar tus datos de envío y finalizar tu compra.";
-  const productRows=order.items.map(item=>'<div class="onehit-confirm-product"><span>'+String(item.name)+'<small>'+String(item.color)+' · Talla '+String(item.size)+'</small></span><b>× '+Number(item.quantity)+'</b></div>').join("");
-  const shipping=order.shipping?String(order.shipping.method)+" · S/ "+Number(order.shipping.cost).toFixed(2):"Por registrar";
-  detail.innerHTML='<div class="onehit-confirm-id">Pedido #'+shortId+' · S/ '+Number(order.total).toFixed(2)+'</div><div class="onehit-confirm-card"><span class="onehit-step">PASO 1 COMPLETADO</span><h2>Tu compra está casi lista.</h2><p>Para preparar tu pedido necesitamos que registres tus datos de envío.</p><div class="onehit-confirm-products">'+productRows+'</div><div class="onehit-confirm-shipping">Método seleccionado: <b>'+shipping+'</b></div><div class="onehit-next-step"><strong>Solo falta registrar tu envío</strong><p>Completa el formulario para indicarnos tus datos personales, dirección y método de entrega.</p></div><a class="onehit-register-link" href="'+LATAM5S_FORM_URL+'" id="onehit-register-link">REGISTRAR MI ENVÍO</a><p class="onehit-countdown">Serás redirigido automáticamente en <b id="onehit-countdown">10</b> segundos.</p></div>';
-  const link=banner.querySelector("#onehit-register-link"),count=banner.querySelector("#onehit-countdown");
+  copy.textContent="";
+  copy.hidden=true;
+  title.insertAdjacentHTML("afterend",'<span class="onehit-confirm-check" aria-label="Pago aprobado"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 2.5 29.5 5l6-.2 3.1 5.1 5.2 3.1-.2 6 2.5 5.5-2.5 5.5.2 6-5.2 3.1-3.1 5.1-6-.2-5.5 2.5-5.5-2.5-6 .2-3.1-5.1-5.2-3.1.2-6L2 24.5 4.5 19l-.2-6 5.2-3.1 3.1-5.1 6 .2z"/><path d="m14.5 24.5 6.2 6.2 13-13"/></svg></span><div class="onehit-countdown-ring" aria-label="Redirección en 10 segundos"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="onehit-ring-track" cx="50" cy="50" r="44"/><circle class="onehit-ring-progress" cx="50" cy="50" r="44"/></svg><span><b id="onehit-countdown">10</b><small>seg</small></span></div>');
+  detail.innerHTML='<div class="onehit-confirm-card"><h2>Tu compra está casi lista.</h2><p class="onehit-confirm-instruction">SERÁS REDIRIGIDO PARA COMPLETAR TUS DATOS DE ENVÍO</p><a class="onehit-register-link" href="'+LATAM5S_FORM_URL+'" id="onehit-register-link">SÍ, REGISTRAR MI ENVÍO</a></div>';
+  const link=banner.querySelector("#onehit-register-link"),count=banner.querySelector("#onehit-countdown"),ring=banner.querySelector(".onehit-ring-progress");
   let seconds=10;
+  requestAnimationFrame(()=>{if(ring)ring.classList.add("is-running");});
   const interval=setInterval(()=>{
    seconds--;if(count)count.textContent=String(seconds);
    if(seconds<=0){clearInterval(interval);window.location.assign(LATAM5S_FORM_URL);}
