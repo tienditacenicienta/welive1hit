@@ -2088,3 +2088,6 @@ body.onehit-payment-return #onehit-order-result{z-index:100!important;}
  #onehit-order-result .onehit-confirm-instruction{font-size:11px!important;line-height:1.5!important;margin:0 0 22px!important}
  #onehit-order-result .onehit-register-link{width:100%;min-height:54px;font-size:13px;padding:15px 10px}
 }
+
+/* TEMPORARY: keep Instagram, TikTok and Facebook in markup; show WhatsApp only */
+.about-socials .about-social-icon:nth-child(-n+3){display:none!important}
