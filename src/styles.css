@@ -2016,3 +2016,41 @@ body.modal-open{overflow:hidden}
 /* Keep the store header and shopping bag accessible after returning from Mercado Pago. */
 body.onehit-payment-return .header{position:relative!important;inset:auto!important;z-index:110!important;background:#fff!important;}
 body.onehit-payment-return #onehit-order-result{z-index:100!important;}
+
+/* Payment success screen — isolated presentation layer */
+#onehit-order-result{padding:clamp(24px,4vw,54px) clamp(18px,4vw,64px) 42px}
+.onehit-confirm-heading{display:flex;align-items:center;gap:18px;min-height:76px;margin:0 0 30px;position:relative;padding-right:116px}
+.onehit-order-result-title{font-size:clamp(30px,4.2vw,56px);line-height:1.05;letter-spacing:-.045em}
+.onehit-confirm-check{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;flex:0 0 48px}
+.onehit-confirm-check svg{width:100%;height:100%;display:block}
+.onehit-confirm-check svg path:first-child{fill:#20c95a}
+.onehit-confirm-check svg path:last-child{fill:none;stroke:#07130b;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.onehit-order-result-copy[hidden]{display:none}
+.onehit-confirm-card{position:relative;max-width:none;padding:clamp(28px,5vw,76px);border-radius:20px;min-height:320px;display:flex;flex-direction:column;justify-content:center;align-items:stretch}
+.onehit-confirm-card h2{font-size:clamp(28px,3.8vw,48px);line-height:1.08;margin:0 0 28px;text-align:center}
+.onehit-confirm-instruction{font-size:clamp(13px,1.5vw,19px)!important;line-height:1.5!important;letter-spacing:.045em;font-weight:500;text-align:center;color:#555!important;margin:0 0 34px!important}
+.onehit-register-link{width:min(100%,900px);min-height:74px;margin:0 auto;padding:20px 24px;border-radius:12px;font-size:clamp(14px,1.4vw,18px);text-decoration:none;transition:background .2s ease,transform .2s ease}
+.onehit-register-link:active{transform:scale(.99)}
+.onehit-countdown-ring{position:absolute;right:0;top:50%;transform:translateY(-50%);width:88px;height:88px;display:grid;place-items:center}
+.onehit-countdown-ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.onehit-ring-track,.onehit-ring-progress{fill:none;stroke-width:7}
+.onehit-ring-track{stroke:#3b3b3b}
+.onehit-ring-progress{stroke:#20d45b;stroke-linecap:round;stroke-dasharray:276.46;stroke-dashoffset:0;transition:stroke-dashoffset 10s linear}
+.onehit-ring-progress.is-running{stroke-dashoffset:276.46}
+.onehit-countdown-ring span{display:flex;flex-direction:column;align-items:center;line-height:1}
+.onehit-countdown-ring b{font-size:28px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
+.onehit-countdown-ring small{font-size:12px;color:#ccc;margin-top:4px}
+@media(max-width:700px){
+ #onehit-order-result{padding:26px 16px 30px}
+ .onehit-confirm-heading{gap:10px;padding-right:0;min-height:60px;margin-bottom:22px;align-items:center}
+ .onehit-order-result-title{font-size:clamp(25px,7vw,34px)}
+ .onehit-confirm-check{width:34px;height:34px;flex-basis:34px}
+ .onehit-countdown-ring{width:58px;height:58px;right:0;top:calc(100% + 17px);transform:none}
+ .onehit-countdown-ring b{font-size:19px}
+ .onehit-countdown-ring small{font-size:9px;margin-top:2px}
+ .onehit-confirm-card{padding:68px 20px 28px;min-height:270px;border-radius:15px}
+ .onehit-confirm-card h2{font-size:28px;margin-bottom:22px}
+ .onehit-confirm-instruction{font-size:12px!important;line-height:1.55!important;margin-bottom:26px!important;max-width:320px;align-self:center}
+ .onehit-register-link{min-height:62px;padding:16px 12px;font-size:13px;border-radius:9px}
+}
+@media(prefers-reduced-motion:reduce){.onehit-ring-progress{transition:none}.onehit-register-link{transition:none}}
