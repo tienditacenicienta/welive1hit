@@ -1,5 +1,5 @@
 const products=[
- {name:"SAKURA JPN",price:2,color:"Blanco"},
+ {name:"SAKURA JPN",price:59,color:"Blanco"},
  {name:"BONUM",price:59,color:"Negro",colors:["Negro","Blanco"],imagesByColor:{Negro:"/public/models/model-black.png",Blanco:"/public/models/white-hero.png"}},
  {name:"I LOVE HATERS",price:59,color:"Blanco"},
  {name:"NIGHT FLOW",price:59,color:"Blanco"},
@@ -28,7 +28,7 @@ function restoreCheckoutState(){
     name:item.name,price:Number(item.price),color:typeof item.color==="string"?item.color:"Blanco",
     size:item.size,quantity:Math.min(20,Math.max(1,Math.floor(Number(item.quantity))))
    }));
-   const currentPrices={"SAKURA JPN":2,"BONUM":59,"CLASSIC ONE HIT":45,"I LOVE HATERS":59,"HEART":59,"NIGHT FLOW":59,"HAKUNA":59,"CREA TU 1HIT":79};
+   const currentPrices={"SAKURA JPN":59,"BONUM":59,"CLASSIC ONE HIT":45,"I LOVE HATERS":59,"HEART":59,"NIGHT FLOW":59,"HAKUNA":59,"CREA TU 1HIT":79};
    cart.forEach(item=>{if(Object.prototype.hasOwnProperty.call(currentPrices,item.name))item.price=currentPrices[item.name];});
   }
   shippingMethod=["delivery","shalom","free"].includes(saved.shippingMethod)?saved.shippingMethod:"";
@@ -120,15 +120,14 @@ $("#qty-plus").onclick=()=>{quantity=Math.min(20,quantity+1);updateSelection()};
 function render(){
  const units=cart.reduce((sum,p)=>sum+p.quantity,0);
  const subtotal=cart.reduce((sum,p)=>sum+p.price*p.quantity,0);
- const noShippingTest=cart.length===1&&cart[0].name==="SAKURA JPN"&&cart[0].quantity===1;
- const freeShipping=noShippingTest||subtotal>199;
+ const freeShipping=subtotal>199;
  if(freeShipping)shippingMethod="free";
  else if(shippingMethod==="free")shippingMethod="";
  const shippingCost=shippingMethod==="delivery"?15:shippingMethod==="shalom"?10:0;
  persistCheckoutState();
  $("#bag-count").textContent=units;
  $("#subtotal").textContent=`S/ ${subtotal.toFixed(2)}`;
- $("#shipping-total").textContent=noShippingTest?"SIN ENVÍO (PRUEBA)":shippingMethod==="free"?"GRATIS":shippingMethod?`S/ ${shippingCost.toFixed(2)}`:"—";
+ $("#shipping-total").textContent=shippingMethod==="free"?"GRATIS":shippingMethod?`S/ ${shippingCost.toFixed(2)}`:"—";
  $("#grand-total").textContent=`S/ ${(subtotal+shippingCost).toFixed(2)}`;
  $("#shipping-panel").hidden=!cart.length;
  document.querySelectorAll('input[name="shipping"]').forEach(input=>{
@@ -136,8 +135,8 @@ function render(){
   input.checked=!freeShipping&&input.value===shippingMethod;
  });
  $("#shipping-free-option").hidden=!freeShipping;
-  $("#shipping-free-option").querySelector("b").textContent=noShippingTest?"SIN ENVÍO (PRUEBA)":"ENVÍO GRATIS";
-  $("#shipping-free-option").querySelector("small").textContent=noShippingTest?"Prueba de pago sin costo de envío.":"Aplicado por superar S/ 199.";
+  $("#shipping-free-option").querySelector("b").textContent="ENVÍO GRATIS";
+  $("#shipping-free-option").querySelector("small").textContent="Aplicado por superar S/ 199.";
  $("#checkout").disabled=!cart.length||!shippingMethod||!/^9\d{8}$/.test(customerPhone);
   $("#whatsapp-checkout").disabled=!cart.length||!shippingMethod;
  $("#cart-items").innerHTML=cart.length?cart.map((p,i)=>{
@@ -219,7 +218,7 @@ $("#checkout").onclick=async()=>{
 };
 
 const catalog=[
- {name:"SAKURA JPN",price:2,colors:["Blanco"],images:["/public/models/sakura-jpn/sakura-jpn-front.png","/public/models/sakura-jpn/sakura-jpn-back.png","/public/models/sakura-jpn/sakura-jpn-onbody.png"],listingImage:"/public/models/sakura-jpn/sakura-jpn-back.png"},
+ {name:"SAKURA JPN",price:59,colors:["Blanco"],images:["/public/models/sakura-jpn/sakura-jpn-front.png","/public/models/sakura-jpn/sakura-jpn-back.png","/public/models/sakura-jpn/sakura-jpn-onbody.png"],listingImage:"/public/models/sakura-jpn/sakura-jpn-back.png"},
  {name:"BONUM",price:59,colors:["Negro","Blanco"],imagesByColor:{Negro:["/public/models/bonum/black-back.png","/public/models/bonum/black-front.png","/public/models/bonum/black-model.png"],Blanco:["/public/models/bonum/white-back.png","/public/models/bonum/white-front.png","/public/models/bonum/white-model.png"]},listingImage:"/public/models/bonum/black-back.png"},
  {name:"CLASSIC ONE HIT",price:45,colors:["Negro","Blanco"],imagesByColor:{Negro:["/public/models/one-hit/black-back.png","/public/models/one-hit/black-front.png","/public/models/one-hit/black-model.png"],Blanco:["/public/models/one-hit/white-back.png","/public/models/one-hit/white-front.png","/public/models/one-hit/white-model.png"]},listingImage:"/public/models/one-hit/black-back.png"},
  {name:"I LOVE HATERS",price:59,colors:["Blanco"],imagesByColor:{Blanco:["/public/models/i-love-haters/white-back.png","/public/models/i-love-haters/white-front.png","/public/models/i-love-haters/white-model.png"]},listingImage:"/public/models/i-love-haters/white-back.png"},
