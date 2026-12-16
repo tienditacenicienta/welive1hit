@@ -2054,3 +2054,11 @@ body.onehit-payment-return #onehit-order-result{z-index:100!important;}
  .onehit-register-link{min-height:62px;padding:16px 12px;font-size:13px;border-radius:9px}
 }
 @media(prefers-reduced-motion:reduce){.onehit-ring-progress{transition:none}.onehit-register-link{transition:none}}
+
+
+/* Close control for the payment status banner; does not interrupt payment verification. */
+#onehit-order-result{position:relative}
+.onehit-banner-close{position:absolute;top:14px;right:clamp(14px,3vw,38px);z-index:2;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:transparent;color:#fff;font:300 34px/1 Arial,sans-serif;display:grid;place-items:center;cursor:pointer;opacity:.82;transition:opacity .18s ease,background .18s ease}
+.onehit-banner-close:hover{opacity:1;background:rgba(255,255,255,.12)}
+.onehit-banner-close:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(max-width:700px){.onehit-banner-close{top:8px;right:10px;width:36px;height:36px;font-size:30px}}
