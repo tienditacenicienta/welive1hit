@@ -483,7 +483,15 @@ updateSelection();show(0);render();
   detail.innerHTML='<div class="onehit-confirm-card"><h2>Tu compra está casi lista.</h2><p class="onehit-confirm-instruction">SERÁS REDIRIGIDO PARA COMPLETAR TUS DATOS DE ENVÍO</p><a class="onehit-register-link" href="#" id="onehit-register-link">SÍ, REGISTRAR MI ENVÍO</a></div>';
   banner.querySelector("#onehit-register-link").addEventListener("click",event=>event.preventDefault());
   const ring=banner.querySelector(".onehit-ring-progress");
+  const previewCount=banner.querySelector(".onehit-countdown-ring b");
+  let previewSeconds=10;
+  if(previewCount)previewCount.textContent=String(previewSeconds);
   requestAnimationFrame(()=>{if(ring)ring.classList.add("is-running");});
+  const previewInterval=setInterval(()=>{
+   previewSeconds=Math.max(0,previewSeconds-1);
+   if(previewCount)previewCount.textContent=String(previewSeconds);
+   if(previewSeconds===0)clearInterval(previewInterval);
+  },1000);
   return;
  }
  verifyPayment();
