@@ -203,7 +203,7 @@ $("#checkout").onclick=async()=>{
   const options={lang:"es",installments:true,modal:true,paymentMethods:{tarjeta:true,yape:true,billetera:false},paymentMethodsSort:["tarjeta","yape"]};
   const Culqi=new CulqiCheckout(d.public_key,{settings,options,appearance:{theme:"default",menuType:"sidebar",buttonCardPayText:"Pagar",rules:{".Culqi-Input":{"font-size":"16px"},".Culqi-Input input":{"font-size":"16px"}}}});
   Culqi.culqi=async()=>{
-   if(Culqi.order){Culqi.close();throw Error("Este método de billetera aún no está habilitado para cobrar. Selecciona Yape o tarjeta.");}if(!Culqi.token){const msg=Culqi.error?.user_message||Culqi.error?.merchant_message||"No se pudo generar el token de pago.";alert(msg);button.disabled=false;button.textContent=label;return;}
+   if(Culqi.order){Culqi.close();alert("Por ahora este método de billetera no está habilitado. Selecciona Yape o tarjeta.");button.disabled=false;button.textContent=label;return;}if(!Culqi.token){const msg=Culqi.error?.user_message||Culqi.error?.merchant_message||"No se pudo generar el token de pago.";alert(msg);button.disabled=false;button.textContent=label;return;}
    const token=Culqi.token.id;Culqi.close();button.textContent="PROCESANDO PAGO…";
    try{
     const p=await fetch("/api/charge",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({reference:d.reference,token,email:Culqi.token.email,phone:customerPhone})});
