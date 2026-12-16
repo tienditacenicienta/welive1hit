@@ -120,14 +120,15 @@ $("#qty-plus").onclick=()=>{quantity=Math.min(20,quantity+1);updateSelection()};
 function render(){
  const units=cart.reduce((sum,p)=>sum+p.quantity,0);
  const subtotal=cart.reduce((sum,p)=>sum+p.price*p.quantity,0);
- const freeShipping=subtotal>199;
+ const noShippingTest=cart.length===1&&cart[0].name==="SAKURA JPN"&&cart[0].quantity===1;
+ const freeShipping=noShippingTest||subtotal>199;
  if(freeShipping)shippingMethod="free";
  else if(shippingMethod==="free")shippingMethod="";
  const shippingCost=shippingMethod==="delivery"?15:shippingMethod==="shalom"?10:0;
  persistCheckoutState();
  $("#bag-count").textContent=units;
  $("#subtotal").textContent=`S/ ${subtotal.toFixed(2)}`;
- $("#shipping-total").textContent=shippingMethod==="free"?"GRATIS":shippingMethod?`S/ ${shippingCost.toFixed(2)}`:"—";
+ $("#shipping-total").textContent=noShippingTest?"SIN ENVÍO (PRUEBA)":shippingMethod==="free"?"GRATIS":shippingMethod?`S/ ${shippingCost.toFixed(2)}`:"—";
  $("#grand-total").textContent=`S/ ${(subtotal+shippingCost).toFixed(2)}`;
  $("#shipping-panel").hidden=!cart.length;
  document.querySelectorAll('input[name="shipping"]').forEach(input=>{
@@ -135,6 +136,8 @@ function render(){
   input.checked=!freeShipping&&input.value===shippingMethod;
  });
  $("#shipping-free-option").hidden=!freeShipping;
+  $("#shipping-free-option").querySelector("b").textContent=noShippingTest?"SIN ENVÍO (PRUEBA)":"ENVÍO GRATIS";
+  $("#shipping-free-option").querySelector("small").textContent=noShippingTest?"Prueba de pago sin costo de envío.":"Aplicado por superar S/ 199.";
  $("#checkout").disabled=!cart.length||!shippingMethod||!/^9\d{8}$/.test(customerPhone);
   $("#whatsapp-checkout").disabled=!cart.length||!shippingMethod;
  $("#cart-items").innerHTML=cart.length?cart.map((p,i)=>{
