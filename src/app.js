@@ -120,8 +120,7 @@ $("#qty-plus").onclick=()=>{quantity=Math.min(20,quantity+1);updateSelection()};
 function render(){
  const units=cart.reduce((sum,p)=>sum+p.quantity,0);
  const subtotal=cart.reduce((sum,p)=>sum+p.price*p.quantity,0);
- const testYapeShipping=cart.length===1&&cart[0].name==="SAKURA JPN"&&cart[0].quantity===1;
- const freeShipping=testYapeShipping||subtotal>199;
+ const freeShipping=subtotal>199;
  if(freeShipping)shippingMethod="free";
  else if(shippingMethod==="free")shippingMethod="";
  const shippingCost=shippingMethod==="delivery"?15:shippingMethod==="shalom"?10:0;
