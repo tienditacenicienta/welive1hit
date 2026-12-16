@@ -1,4 +1,4 @@
-const CATALOG={"SAKURA JPN":3,"BONUM":59,"CLASSIC ONE HIT":45,"I LOVE HATERS":59,"HEART":59,"NIGHT FLOW":59,"HAKUNA":59};
+const CATALOG={"SAKURA JPN":59,"BONUM":59,"CLASSIC ONE HIT":45,"I LOVE HATERS":59,"HEART":59,"NIGHT FLOW":59,"HAKUNA":59};
 const json=(d,s=200)=>new Response(JSON.stringify(d),{status:s,headers:{"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store"}});
 export async function onRequestPost({request,env}){
  if(!env.CULQI_PUBLIC_KEY||!env.CULQI_SECRET_KEY)return json({error:"Configura CULQI_PUBLIC_KEY y CULQI_SECRET_KEY en Cloudflare."},503);
