@@ -419,11 +419,13 @@ updateSelection();show(0);render();
  const banner=document.createElement("section");
  banner.id="onehit-order-result";
  banner.setAttribute("role","status");
- banner.innerHTML='<div class="onehit-order-result-inner"><div class="onehit-confirm-heading"><strong class="onehit-order-result-title">Estamos verificando tu pago…</strong></div><p class="onehit-order-result-copy">Un momento, estamos consultando la confirmación de Culqi.</p><div class="onehit-order-result-detail"></div></div>';
+ banner.innerHTML='<button type="button" class="onehit-banner-close" aria-label="Cerrar aviso" title="Cerrar aviso">×</button><div class="onehit-order-result-inner"><div class="onehit-confirm-heading"><strong class="onehit-order-result-title">Estamos verificando tu pago…</strong></div><p class="onehit-order-result-copy">Un momento, estamos consultando la confirmación de Culqi.</p><div class="onehit-order-result-detail"></div></div>';
  document.body.prepend(banner);
  const title=banner.querySelector(".onehit-order-result-title");
  const copy=banner.querySelector(".onehit-order-result-copy");
  const detail=banner.querySelector(".onehit-order-result-detail");
+ const closeButton=banner.querySelector(".onehit-banner-close");
+ closeButton.addEventListener("click",()=>{banner.remove();});
  if(result==="failure"){title.textContent="No se completó el pago.";copy.textContent="Puedes volver a la tienda e intentarlo nuevamente.";return;}
  if(result==="pending"){title.textContent="Tu pago está pendiente.";copy.textContent="Estamos esperando la confirmación de Culqi. No vuelvas a pagar mientras verificamos la operación.";}
  const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
