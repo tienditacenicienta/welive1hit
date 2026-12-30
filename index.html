@@ -118,7 +118,7 @@ body.holiday-popup-open{overflow:hidden}
  const panel=popup.querySelector(".holiday-popup-panel");
  panel.addEventListener("click",function(event){
   if(event.target===closeButton||closeButton.contains(event.target))return;
-  const message="¡Hola, ONE HIT! 👋 Quisiera información sobre la promoción del 10% de descuento por compras vía WhatsApp. ¿Me podrían contar cómo puedo acceder y cuáles son las condiciones?";
+  const message="¡Hola, 1HIT! 👋 Quiero la promo del 10% dscto. en compras por WhatsApp.\n\nT&C: El pago se debe realizar mediante Yape o Plin. 🖤";
   window.location.href="https://wa.me/51960945765?text="+encodeURIComponent(message);
  });
  popup.addEventListener("click",function(event){if(event.target===popup)closeHolidayPopup()});
